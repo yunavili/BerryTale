@@ -82,7 +82,9 @@ async function loadPlayerResult() {
     }
     const result = await response.json();
 
-    showPlayerResult(result);
+    if(result){
+      showPlayerResult(result);
+    }
     
   } catch (error) {
     console.log (error);
