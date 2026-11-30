@@ -18,10 +18,10 @@ function showLeaderboard(players) {
     const tr = document.createElement("tr");
     let player = players[i];
 
-    //each row in leaderboard will display the rank, player name and time
+    //each row in leaderboard will display the rank, player name and berries
     const rankBoard = document.createElement("td");
     const nameBoard = document.createElement("td");
-    const timeBoard = document.createElement("td");
+    const berriesBoard = document.createElement("td");
 
     //style medals instead of number for top 3
     if (i < 3) {
@@ -35,11 +35,11 @@ function showLeaderboard(players) {
 
     //show "----" when data player is not available
     nameBoard.textContent = player ? player.name: "-----";
-    timeBoard.textContent = player ? player.time: "-----";
+    berriesBoard.textContent = player ? player.berries: "-----";
 
     tr.appendChild(rankBoard);
     tr.appendChild(nameBoard);
-    tr.appendChild(timeBoard);
+    tr.appendChild(berriesBoard);
 
     leaderboardBody.appendChild(tr);
 }
@@ -47,7 +47,7 @@ function showLeaderboard(players) {
 
 //Show player's result
 function showPlayerResult (result) {
-  player_result.textContent = `Your result: Rank ${result.rank} - Time ${result.time}`;
+  player_result.textContent = `Your result: Rank ${result.rank} - Berries ${result.berries} L`;
   
   result_section.style.display = "block";
 }
@@ -95,15 +95,15 @@ loadLeaderboard();
 loadPlayerResult();
 
 
-// Test with players
-// const testPlayers = [
-//     { name: "Anna", time: 120 },
-//     { name: "Hanna", time: 135 },
-//     { name: "Ninna", time: 150 }
-// ];
-// showLeaderboard(testPlayers);
-// showPlayerResult({
-//     name: "Anna",
-//     rank: 8,
-//     time: 222
-// });
+// TODO: Test with players, remove after intergrated into other team tasks
+const testPlayers = [
+    { name: "Anna", berries: 12 },
+    { name: "Hanna", berries: 15 },
+    { name: "Ninna", berries: 10 }
+];
+showLeaderboard(testPlayers);
+showPlayerResult({
+    name: "Anna",
+    rank: 8,
+    berries: 22
+});
