@@ -1,0 +1,108 @@
+#leaderboard-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    flex-shrink: 0;             /* prevent the screen from shrinking horizontally */
+}
+
+#leaderboard-screen h1 {
+    font-size: 2.2rem;
+    color: #f0efee;
+    background-color: #cc8b57; 
+    border: 4px solid #955e3c;
+    border-radius: 1rem;
+    padding: 0.6rem 1.0rem;
+    margin: 0.8rem 0 0.8rem;
+    text-align: center;
+    text-shadow: 2px 2px 0 #774a2e;
+}
+
+/* Player's result panel */
+#result-section {
+    display: none;      /* Appears just at the end of the game */
+    width: 100%;
+    margin: 0 auto;
+    padding: 0.3rem;
+    border: none;
+    text-align: center;
+}
+#result-section h2 {
+    color: #527a46;
+    font-size: 1.2rem;
+    margin: 0 0 0.3rem;
+}
+#player-result {
+    color: #436d37;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.leaderboard-content {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Decorate table */
+#leaderboard-screen table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 4px solid #7b4b29;
+    border-radius: 2rem;
+    margin-top: 1rem;
+}
+#leaderboard-screen th {
+    background-color: #7770aa;
+    color: white;
+    padding: 1rem;
+    font-size: 1.2rem;
+}
+#leaderboard-screen td {
+    height: 3rem;
+    padding: 0.5rem;
+    text-align: center;
+    color: #385638;
+    font-weight: bold;
+}
+#leaderboard-screen tbody tr:nth-child(odd) {
+    background-color: #f7efdc;
+}
+#leaderboard-screen tbody tr:nth-child(even) {
+    background-color: #e8ddec;
+}
+#leaderboard-screen tbody tr:hover {
+    background-color: #ffe3a3;
+}
+
+/* Medal image for top 3 */
+#leaderboard-screen td img {
+    width: 1.8rem;
+    height: 1.8rem;
+    object-fit: contain;
+}
+
+/* Highlight current player in top 5 */
+#leaderboard-screen tbody tr.current-player {
+    background-color: #ffe3a3;
+    outline: 2px solid #d49b00;
+    outline-offset: -2px;
+}
+
+/* Close button at the top right of the main-screen */
+#close-ldboard {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+}
+#close-ldboard img {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+}
+#close-ldboard:hover img {
+    transform: rotate(12deg) scale(1.1);
+}
