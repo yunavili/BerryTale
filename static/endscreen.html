@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Berry tale</title>
+        <link rel="stylesheet" href="/styles.css">
+        <link rel="stylesheet" href="endscreen_style.css">
+        <script src="endscreen.js" defer></script>
+    </head>
+    <body>
+        <main id="endscreen">
+            <!-- Display game-win or game-over based on the player's result -->
+            <section id="game-win">
+                <p>Thank you son. We will have a good blueberry cake today!</p>
+                <p>YOU WON THE GAME</p>
+                <!-- TODO: wait new background to change  -->
+                <img style="width: 150px; height: 150px;" src="image/blueberry.png" alt="ei vielä">
+            </section>
+            <section id="game-over">
+                <p>Not enough blueberries for a cake today!</p>
+                <p>GAME OVER</p>
+                <!-- TODO: wait new background to change -->
+                <img style="width: 150px; height: 150px;" src="image/blueberry.png" alt="ei vielä">
+            </section>
+            <a href="leaderboard.html" id="next-arrow">
+                <img src="image/arrow.png" alt="Continue to game">
+            </a>
+        </main>
+    </body>
+</html>
