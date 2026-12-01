@@ -63,6 +63,9 @@ async function loadLeaderboard() {
     }
     const players = await response.json();
 
+    //sort player list by berries
+    players.sort((a,b) => b.berries - a.berries)
+
     showLeaderboard(players);
     
   } catch (error) {
@@ -93,17 +96,3 @@ async function loadPlayerResult() {
 
 loadLeaderboard();
 loadPlayerResult();
-
-
-// TODO: Test with players, remove after intergrated into other team tasks
-const testPlayers = [
-    { name: "Anna", berries: 12 },
-    { name: "Hanna", berries: 15 },
-    { name: "Ninna", berries: 10 }
-];
-showLeaderboard(testPlayers);
-showPlayerResult({
-    name: "Anna",
-    rank: 8,
-    berries: 22
-});
