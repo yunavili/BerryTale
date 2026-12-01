@@ -54,7 +54,7 @@ const levels = {
     },
 
     2: {
-        background: "../img/level1/level1_background.jpg",
+        background: "/static/image/levels/level2/level2_background.png",
         elements: [
             {
                 id: "river-bush1",
@@ -79,10 +79,6 @@ const levels = {
                 emptyImage: "/static/image/levels/common/bush3_empty.png",
                 alt: "bush",
                 action: "empty"
-            },
-            {
-                id: "river",
-                image: "https://placehold.co/1000x100"
             },
         ]      
     },
@@ -127,14 +123,8 @@ const levels = {
     
     5: {
         
-        background: "/static/image/levels/level5/level1_background.jpg",
+        background: "/static/image/levels/level5/level5_background.png",
         elements: [
-            {
-                id: "gm-fight-button",
-                image: "https://placehold.co/200x100",
-                alt: "fight button",
-                action: "gm-fight-button"
-            }
        ]
     }
 };
