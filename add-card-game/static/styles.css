@@ -60,11 +60,31 @@ main p {
     flex-direction: column;
     gap: 30px;
     align-items: center;
-        
+    
     height: 650px;
     width: 650px;
 
 }
+
+.result_display {
+display: flex; 
+align-items: center; 
+justify-content: center;
+}
+
+.result_window {
+background-color: lightgreen;
+border-radius: 30px;
+height: 200px; 
+width: 400px; 
+display: flex;
+align-items: center; 
+justify-content: center;
+
+font-size: 40px;
+}
+
+
 
 
 .opponent_picture {

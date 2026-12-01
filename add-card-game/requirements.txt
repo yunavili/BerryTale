@@ -21,3 +21,6 @@ tomlkit==0.15.2
 virtualenv==21.15.8
 wcwidth==0.9.4
 wrapt==2.5.2
+Flask
+gunicorn
+requests

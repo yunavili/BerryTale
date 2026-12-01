@@ -4,7 +4,11 @@ const card1 = document.getElementById("card_1")
 const card2 = document.getElementById("card_2")
 const between_selector = document.getElementById("selector_between")
 const beyond_selector = document.getElementById("selector_beyond")
-const result_window = document.getElementById("game_result_window")
+
+const action_display = document.getElementById("action_side")
+const result_window = document.createElement("p")
+
+
 
 
 let win_check = true
@@ -59,7 +63,7 @@ function playBetween() {
 
     win_check = cards_value !== null && win_value > cards_value.min && win_value < cards_value.max;
     console.log({win_value, win_check});
-    show_result()
+    show_result(win_value)
 }
 
 function playBeyond() {
@@ -74,14 +78,24 @@ function playBeyond() {
 
 
 
-function show_result() {
+function show_result(number) {
     if (win_check === false) {
-    result_window.style = "background-color: red"
-    result_window.textContent = "YOU LOSE"
+    action_display.innerHTML = " "
+    action_display.append(result_window)
+    action_display.classList.add("result_display")
+    result_window.classList.add("result_window")
+    result_window.style = "background-color: red";
+    result_window.textContent = `${number}.YOU LOSE`
+
     } else if (win_check === true) {
-    result_window.style = "background-color: lightgreen"
-    result_window.textContent = "YOU WIN!"
+    action_display.innerHTML = " "
+    action_display.append(result_window)
+    action_display.classList.add("result_display")
+    result_window.classList.add("result_window")
+    result_window.textContent = `${number}.YOU WIN`
+    
     }
+
 
     
 }
@@ -92,14 +106,17 @@ between_selector.addEventListener("click", (evt) => {
     evt.preventDefault()
     playBetween()
     setTimeout(function () {
+        action_display = document.getElementById("action_side")
         cardsRandom()
     }, 2500)
+
 })
 
 beyond_selector.addEventListener("click", (evt) => {
     evt.preventDefault()
     playBeyond()
     setTimeout(function () {
+        action_display = document.getElementById("action_side")
         cardsRandom()
     }, 2500)
     
