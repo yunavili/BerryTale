@@ -1,0 +1,212 @@
+main {
+    background-size: cover;
+}
+
+div {
+    width: 100%;
+    position: absolute;
+    width: fit-content;
+}
+
+img:hover {
+    transform: scale(1.1,1.1);
+}
+
+/* common elements */
+
+#sun {
+    top: -10%;
+    left: 80%;
+    width: 20px;
+}
+
+#sun img {
+    width: 300px;
+}
+
+#arrow {
+    left: 84%;
+    top: 84%;
+}
+
+#arrow img {
+    width: 150px;
+}
+
+#arrow img:hover {
+    content: url("../img/arrow_hover.png")
+}
+
+#berry-basket img {
+    width: 150px;
+}
+
+/* Level 1 */
+
+#normal-bush1 {
+    top: 60%;
+    left: 10%;
+}
+
+.bushes img {
+    width: 300px;
+    height: auto;
+}
+
+#normal-bush2 {
+    top: 3%;
+    left: 30%;
+}
+
+#bear-bush {
+    top: 50%;
+    left: 55%;
+}
+
+/* the bush image, this makes it to be top of the bear image*/
+#bear-bush img:first-child{ 
+    position: relative;
+    z-index: 2;
+}
+
+#bear {
+    position: absolute;
+    top: -100px;
+    left: 100px; 
+    width: 200px;
+    animation: appear 0.5s ease;    
+    z-index: 1;
+}
+
+/* Makes the bear appear */
+@keyframes appear {
+    from {
+        transform: translateY(100px);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* Level 2 */
+
+#river-bush1 {
+    top: 10%;
+    left: 20%;
+}
+
+#river-bush2 {
+    left: 50%;
+}
+
+#river-bush3 {
+    left: 50%;
+    top: 60%;
+}
+
+#river {
+    top: 40%;
+}
+
+/* Level 3 */
+
+#box {
+    top: 40%;
+    left: 40%;
+}
+
+#box img {
+    width: 200px;
+}
+
+#boot {
+    top: 70%;
+    left: 25%;
+}
+
+#boot img {
+    width: 80px;
+}
+
+/* Makes the boot go up */
+@keyframes collect {
+    from {
+        transform: translateY(100px);
+    }
+    to {
+        transform: 
+        translateY(-430px)
+        translateX(-100px)
+    }
+}
+
+/* Level 4 */
+
+#normal-bush4 {
+    left: 60%;
+    top: 55%;
+}
+
+#ukko {
+    display: flex;
+    left: 30%;
+    top: 30%;
+    justify-content: center;
+    align-items: center;
+}
+
+#ukko img {
+    width: 200px;
+}
+
+#dialog-box {
+    display: flex;
+    flex-direction: column;
+    top: 30%;
+    left: 50%;
+}
+
+.dialog { 
+    width: 230px;
+    color: rgb(111, 107, 107);
+    border: 3px solid #365a3b;
+    background-color: beige;
+    border-radius: 1rem;
+    box-shadow: 0 3px 0 #304e2b;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+.dialog:hover {
+    background-color: #6a9655;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 0 #304e2b;
+}
+
+.answer {
+    position: absolute;
+    top: 3%;
+    left: 23%;
+    width: 300px;
+    height: auto;
+    color: rgb(111, 107, 107);
+    border: 3px solid #365a3b;
+    background-color: beige;
+    border-radius: 1rem;
+    box-shadow: 0 3px 0 #304e2b;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Level 5 */
+
+#gm-fight-button {
+    left: 35%;
+    top: 70%;
+}
+
