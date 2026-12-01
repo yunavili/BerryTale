@@ -34,7 +34,7 @@ img:hover {
 }
 
 #arrow img:hover {
-    content: url("../img/arrow_hover.png")
+    content: url("/static/image/levels/common/arrow_hover.png")
 }
 
 #berry-basket img {
