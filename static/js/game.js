@@ -118,22 +118,23 @@ function ukko_dialog (evt) {
 
 function check_basket_status () {
 
+    console.log(basket_amount);
     if (basket_amount == 0) {
         return "/static/image/levels/common/basket_empty.png";  
-    } else if (basket_amount == 1) {
+    } else if (basket_amount > 0 && basket_amount < 4) {
         return "/static/image/levels/common/basket_some.png";
-    } else if (basket_amount == 2) {
+    } else if (basket_amount > 3 && basket_amount < 7) {
         return "/static/image/levels/common/basket_medium.png";
-    } else if (basket_amount == 3) {
+    } else if (basket_amount > 6 && basket_amount < 10) {
         return "/static/image/levels/common/basket_almost_full.png";
-    } else if (basket_amount >= 3) {
+    } else if (basket_amount >= 10) {
         return "/static/image/levels/common/basket_full.png";
     }
 }
 
 function add_to_the_basket () {
     const berry_basket = document.querySelector("#berry-basket img");
-        basket_amount += 1;
+        basket_amount += 2;
         berry_basket.src = check_basket_status();
 };
 
