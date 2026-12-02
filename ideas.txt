@@ -1,0 +1,40 @@
+## IDEAT MAHDOLLISIIN SEURAAVIIN ASKEELIIN
+
+app.py:n mahdollisest funktioit:
+
+/index jonka @app.route("/")
+<- aloitussivu, joka lähetää selaimelle start.html tiedoston
+
+/start_game @app.route(/"start_game")
+<- aloitta pelin start ruutujen jälkeen eli käytetään game.html:n lataamiseen. Esim return redirect('/static/game.html')
+
+/start_cardgame jonka @app.route("/start_cardgame)
+<- aloittaa korttipelin ja hakee vihollisen ja tallentaa sen. Vihollisen tieto tulee tänne esim. linkin parametreista
+kuten <a href="/start_cardgame?enemy=Ukko">. Myöhemmin cardgame.js voi käyttää tätä tietoa fetchina get_enemy funktion kautta
+
+/load_game jonka @app.route("/load_level")
+<- vie takaisin levellille korttipelin jälkeen, esim return redirect('/static/game.html'). Tallentaa korttipelin "pisteet".
+Samalla tavalla game.js voi myöhemin hakea nämä tiedot serveriltä
+
+/serve_static jonka app.route("/static/<path:filename>")
+<- avaa static tiedostot Esim: return send_from_directory('static', filename). Käytetään muissa funktioissa.
+
+### Nämä funktiot tarkoitettu käytettäväksi fetchilla myöhemmin:
+
+/get_score jonka @app.route("/get_score")
+<- palauttaa korttipelin pisteet esim JSON muodossa, tarvitaa leveleissä korttipelin jälkeen
+
+/get_enemy @app.route("/get_enemy")
+<-- palauttaa vihollisen nimen esim JSON muodossa, tarvitaan cardgamessa
+
+
+--- sen lisäksi jotain saman tyylistä pelin lopetukseen ---
+
+
+Tämä meinaa sitä että eri osoiden loppuun pitää lisätä oikeat linkit esim kun aloitussivulta siirrytään peliin niin siinä napissa voisi olla:
+ <a href="/start_game">
+ tai mun levelien fight kohdissa
+ <a href="/start_cardgame?enemy=Ukko">
+ tai cardgamen lopussa
+ <a href="/load_game?score=2">
+
