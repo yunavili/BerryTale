@@ -12,16 +12,18 @@
         <main id="endscreen">
             <!-- Display game-win or game-over based on the player's result -->
             <section id="game-win">
-                <p>Thank you son. We will have a good blueberry cake today!</p>
-                <p>YOU WON THE GAME</p>
-                <!-- TODO: wait new background to change  -->
-                <img style="width: 150px; height: 150px;" src="image/blueberry.png" alt="ei vielä">
+                <div class="ending-message">
+                    <p>Thank you son. We will have a good blueberry cake today!</p>
+                    <h2>YOU WON!</h2>
+                </div>
+                <img src="image/mom_happy.png" alt="mom_happy">
             </section>
             <section id="game-over">
-                <p>Not enough blueberries for a cake today!</p>
-                <p>GAME OVER</p>
-                <!-- TODO: wait new background to change -->
-                <img style="width: 150px; height: 150px;" src="image/blueberry.png" alt="ei vielä">
+                <div class="ending-message">
+                    <p>Not enough blueberries for a cake today!</p>
+                    <h2>GAME OVER!</h2>  
+                </div>
+                <img src="image/mom_angry.png" alt="mom_angry">
             </section>
             <a href="leaderboard.html" id="next-arrow">
                 <img src="image/arrow.png" alt="Continue to game">
