@@ -36,8 +36,12 @@ function createElementContent(gameObject, element) {
         gameObject.appendChild(art);
     }
 
-    if (element.text) {
-        gameObject.textContent = element.text;
+    if (element.text) { // Creates text instead of image. Only needed in level 5 granny scene. 
+        const textbox = document.createElement("p");
+        const textbox2 = document.createElement("p");
+        textbox.innerText = element.text;
+        textbox2.innerText = element.text2;
+        gameObject.append(textbox, textbox2);
     }
 }
 
@@ -92,6 +96,21 @@ function addElementAction(gameObject, element) {
 
     if(element.action == "ukko") { // creates dialog for ukko
         gameObject.addEventListener("click", ukko_dialog, {once:true});
+    }
+
+    // LEVEL 5 ELEMENTS
+
+    if(element.action == "granny") {
+        const fightButton = document.createElement("button")
+        fightButton.id = "fightButton"
+        fightButton.className = "dialog";
+        fightButton.textContent = "Fight";
+        gameObject.appendChild(fightButton);
+
+
+        fightButton.addEventListener("click", function (evt) {
+            // Granny Fight event
+        })
     }
     
 }
