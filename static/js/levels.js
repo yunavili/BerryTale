@@ -125,6 +125,10 @@ const levels = {
         
         background: "/static/image/levels/level5/level5_background.png",
         elements: [
+            {
+                id: "granny_dialog"
+                
+            }
        ]
     }
 };
