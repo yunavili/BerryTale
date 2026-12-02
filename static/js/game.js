@@ -14,7 +14,17 @@ function loadlevel(levelNumber) {
         const gameObject = document.createElement("div");
         gameObject.id = element.id;
         gameObject.className = element.className;
-        
+
+        createElementContent(gameObject, element); 
+        addElementAction(gameObject, element); // add the actions (clickable functions for some elements)
+
+        main.appendChild(gameObject); // adding the element to main
+    };
+};
+
+function createElementContent(gameObject, element) {
+    
+    if (element.image) {
         const art = document.createElement("img");
         art.src = element.image;
         art.alt = element.art;
@@ -23,64 +33,68 @@ function loadlevel(levelNumber) {
             art.src = check_basket_status();
         }
         
-        gameObject.appendChild(art)
+        gameObject.appendChild(art);
+    }
 
-        // ****CLICK FUNCTIONS***
+    if (element.text) {
+        gameObject.textContent = element.text;
+    }
+}
+
+function addElementAction(gameObject, element) {
+
+    // COMMON ELEMENTS
+
+    if (element.action == "empty"){ // make bushes be empty after click
+        gameObject.addEventListener("click", function (evt) {
+            const img = gameObject.querySelector("img");
+            img.src = element.emptyImage;
+            add_to_the_basket(1);
+        }, {once: true});
+    }
+
+
+    if (element.action == "arrow") {
+        gameObject.addEventListener("click", function (evt) {
+            currentLevel += 1;
+            loadlevel(currentLevel);
+        }, {once: true})
+    }
+
+    // LEVEL 1 ELEMENTS 
+
+    if (element.action == "bear") {
+        gameObject.addEventListener("click", function (evt) {
+            const img = gameObject.querySelector("img");
+            img.src = element.emptyImage;
+
+            // creating bear
+            const bear = document.createElement("img")
+            bear.src = element.bearImage;   
+            bear.id = "bear";
+            gameObject.appendChild(bear);
+            /// bear event here !!
+            add_to_the_basket(1);
         
-        // COMMON ELEMENTS
-        if (element.action == "empty"){ // make bushes be empty after click
-            gameObject.addEventListener("click", function (evt) {
-                const img = gameObject.querySelector("img");
-                img.src = element.emptyImage;
-                add_to_the_basket(1);
-            }, {once: true});
-        }
- 
+        }, { once: true });
+    } 
 
-        if (element.action == "arrow") {
-            gameObject.addEventListener("click", function (evt) {
-                currentLevel += 1;
-                loadlevel(currentLevel);
-            }, {once: true})
-        }
+    // LEVEL 3 ELEMENTS
 
-        // LEVEL 1 ELEMENTS 
+    if (element.action == "boot") { // creates animation for the boot
+        gameObject.addEventListener("click", function (evt) {
+            gameObject.style.animation = "collect 0.5s forwards";
+            has_boot = true;
+        }, {once: true})
+    }
 
-       if (element.action == "bear") {
-            gameObject.addEventListener("click", function (evt) {
-                const img = gameObject.querySelector("img");
-                img.src = element.emptyImage;
+    // LEVEL 4 ELEMENTS
 
-                // creating bear
-                const bear = document.createElement("img")
-                bear.src = element.bearImage;   
-                bear.id = "bear";
-                gameObject.appendChild(bear);
-                /// bear event here !!
-                add_to_the_basket(1);
-            
-            }, { once: true });
-        } 
-
-        // LEVEL 3 ELEMENTS
-
-        if (element.action == "boot") { // creates animation for the boot
-            gameObject.addEventListener("click", function (evt) {
-                gameObject.style.animation = "collect 0.5s forwards";
-                has_boot = true;
-            }, {once: true})
-        }
-
-        // LEVEL 4 ELEMENTS
-
-        if(element.action == "ukko") { // creates dialog for ukko
-            gameObject.addEventListener("click", ukko_dialog, {once:true});
-        }
-
-        main.appendChild(gameObject); // adding the element to main
-        
-    };
-};
+    if(element.action == "ukko") { // creates dialog for ukko
+        gameObject.addEventListener("click", ukko_dialog, {once:true});
+    }
+    
+}
 
 function ukko_dialog (evt) {
 
@@ -118,7 +132,7 @@ function ukko_dialog (evt) {
 
 function check_basket_status () {
 
-    console.log(basket_amount);
+    console.log(basket_amount); // remove
     if (basket_amount == 0) {
         return "/static/image/levels/common/basket_empty.png";  
     } else if (basket_amount > 0 && basket_amount < 4) {
