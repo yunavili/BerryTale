@@ -1,0 +1,66 @@
+#endscreen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-image: url("../image/IMG_0344.png");  
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+/* Message card */
+#endscreen section {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    width: 60%;
+    padding: 1.2rem 1.5rem;
+    background-color: rgb(232, 224, 209, 0.9);
+    border: 0.2rem solid #805130;
+    border-radius: 1.25rem;
+}
+/* Text area */
+.ending-message {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+#endscreen .ending-message p {
+    font-size: 1.4rem;
+    margin: 0 0 1rem;
+}
+#endscreen .ending-message h2 {
+    font-size: 1.6rem;
+    margin: 0;
+}
+/* Mother portrait */
+#endscreen section img {
+    width: 30%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0.5rem;
+}
+
+/* Show the win or loss message based on the game result. */
+#endscreen #game-win,
+#endscreen #game-over {
+    display: none;
+}
+
+/* Style for arrow */
+#next-arrow {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+}
+#next-arrow img {
+    width: 8.5rem;
+    height: auto;
+    object-fit: contain;
+}
+#next-arrow:hover img {
+    content: url(../image/arrow_hover.png);
+}
