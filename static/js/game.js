@@ -109,7 +109,7 @@ function ukko_dialog (evt) {
         } else if (dialog1.textContent == "Give the boot back") {
             const answer1 = document.querySelector(".answer");
             const ukko_image = document.querySelector("#ukko img");
-            ukko_image.src = "../img/level4/ukko2.png";
+            ukko_image.src = "/static/image/levels/level4/ukko2.png";
             answer1.textContent = "Thanks";
             dialog1.remove();
             }
@@ -119,15 +119,15 @@ function ukko_dialog (evt) {
 function check_basket_status () {
 
     if (basket_amount == 0) {
-        return "/img/basket_empty.png";  
+        return "/static/image/levels/common/basket_empty.png";  
     } else if (basket_amount == 1) {
-        return "/img/basket_some.png";
+        return "/static/image/levels/common/basket_some.png";
     } else if (basket_amount == 2) {
-        return "/img/basket_medium.png";
+        return "/static/image/levels/common/basket_medium.png";
     } else if (basket_amount == 3) {
-        return "/img/basket_almost_full.png";
+        return "/static/image/levels/common/basket_almost_full.png";
     } else if (basket_amount >= 3) {
-        return "/img/basket_full.png";
+        return "/static/image/levels/common/basket_full.png";
     }
 }
 
