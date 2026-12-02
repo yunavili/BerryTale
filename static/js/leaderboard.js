@@ -5,9 +5,9 @@ const result_section = document.querySelector("#result-section");
 const player_result = document.querySelector("#player-result");
 
 const medals = [
-  "image/gold-medal.png",
-  "image/silver-medal.png",
-  "image/bronze-medal.png"
+  "../image/gold-medal.png",
+  "../image/silver-medal.png",
+  "../image/bronze-medal.png"
 ];
 
 //Leaderboard show top 5 players
