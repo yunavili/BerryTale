@@ -1,42 +1,16 @@
-/* All styles go here */
-* {
-    box-sizing: border-box;
-}
-
-body {
-    display: flex;
-    justify-content: center;
-    background-color: aquamarine;
-    
-}
-
-
-main {
-    position: relative;
-    display: flex;
-    width: 1000px;
-    height: 650px;
-    border: 2px solid red; /* Colors just for the clearer view, can be removed later*/
-    background-image: url("background.jpeg");
-    overflow: hidden;
-}
-
-main p {
-    color: rgb(115, 72, 8);
-}
-
 /* Card game styles */
 
+#cardgame_container {
+    display: none;
+}
+
 .game_display {
+
     display: flex;
     justify-content: space-evenly;
     align-items: center;
     height: 100%;
     width: 100%;
-    
-    
-    
-
 }
 
 .game_description {

@@ -1,5 +1,13 @@
 "use strict";
 
+// these will be used to switch between the level and the cardgame. (hiding one, and showing other through css display)
+const main = document.querySelector("main"); // level section
+const cardgame = document.querySelector("#cardgame_container"); // cardgame section
+let currentLevel = 1;
+let basket_amount = 0;
+let has_boot = false;
+
+
 // loads the new level, without need of changing the html file. Reads the new level elements from levels.js
 function loadlevel(levelNumber) {
 
@@ -77,7 +85,8 @@ function addElementAction(gameObject, element) {
             bear.src = element.bearImage;   
             bear.id = "bear";
             gameObject.appendChild(bear);
-            /// bear event here !!
+            sessionStorage.setItem("currentLevel", currentLevel);
+            launch_cardgame("bear"); 
             add_to_the_basket(1);
         
         }, { once: true });
@@ -109,9 +118,8 @@ function addElementAction(gameObject, element) {
         const arrow = document.querySelector("#arrow");
         arrow.style.display = "none"; // hide the arrow 
 
-
         fightButton.addEventListener("click", function (evt) {
-            // Granny Fight event
+            launch_cardgame("granny");
             arrow.style.display = "block"; // show arrow again after fight
         })
     }
@@ -150,11 +158,14 @@ function ukko_dialog (evt) {
             dialog1.remove();
             }
     })
+
+    dialog2.addEventListener("click", function (evt){
+        launch_cardgame("ukko");
+    })
 }
 
 function check_basket_status () {
 
-    console.log(basket_amount); // remove
     if (basket_amount == 0) {
         return "/static/image/levels/common/basket_empty.png";  
     } else if (basket_amount > 0 && basket_amount < 4) {
@@ -180,9 +191,17 @@ function remove_from_the_basket (amount) {
         berry_basket.src = check_basket_status();
 }
 
+function launch_cardgame(enemy) {
+    main.style.display = "none"; // hides the level
+    cardgame.style.display = "flex"; // shows the cardgame
+    start_cardgame(enemy);
+}
 
-const main = document.querySelector("main");
-let currentLevel = 1;
-let basket_amount = 0;
-let has_boot = false;
+function cardgame_finished(result) { // this should be used for returning from cardgame to the levels
+    cardgame.style.display = "none"; // hides the cardgame
+    main.style.display = "flex"; // shows the level
+    console.log("Cardgame result:", result) // for testing, later will add or remove blueberries based on result
+}
+
+
 loadlevel(currentLevel);
