@@ -1,0 +1,43 @@
+## IDEAT MAHDOLLISIIN SEURAAVIIN ASKEELIIN
+
+app.py:n mahdollisest funktioit:
+
+/index jonka @app.route("/")
+<- aloitussivu, joka lähetää selaimelle start.html tiedoston
+
+/set_player_name jonka @app.route("/set_player_name", methods=["GET"] tai ["POST])
+<- saada pelaajan nimen start.html:n lomakkeesta, tallenttaa sen ja redirect story.html.
+
+/start_game @app.route(/"start_game")
+<- aloitta pelin start ruutujen jälkeen eli käytetään game.html:n lataamiseen. Esim return redirect('/static/game.html')
+
+/serve_static jonka app.route("/static/<path:filename>")
+<- avaa static tiedostot Esim: return send_from_directory('static', filename). Käytetään muissa funktioissa.
+
+### Nämä funktiot tarkoitettu käytettäväksi fetchilla myöhemmin:
+
+/get_player_name jonka @app.route("/get_player_name")
+<- palauttaa pelaajan nimen JSON muodossa. Story.js hakee nimen fetchillä ja näyttää sen story.html-sivulla.
+
+/get_leaderboard jonka @app.route("/get_leaderboard)
+<- palauttaa pelaajien tulokset JSON muodossa. Leaderboard.js läjittelee tulokset marjojan määrän mukaan, näyttää viisi parasta pelaajaa ja laskee pelaajan sijoituksen.
+
+/save_game_result jonka @app.route("/save_game_result, methods=["POST"] )
+<- tallentaa pelin lopputuloksen, marjojen määrän esimerkiksi. Game.js lähettää tuloksen ennen endscreen.html siirtymistä.
+
+/get_game_result jonka @app.route("/get_game_result)
+<- palauttaa nykyisen pelaajan nimen, marjojen määrä. Endscreen.js hakee tiedot ja näyttää voiton tai häviön. 
+Leaderboard.js käyttää samoja tietoja pelaajan oman tuloksen näyttämiseen.
+
+------------------------- CARDGAME LEVELS LOGIIKKA -----------------------------
+
+Levelit toimivat game.html:n main tagin alla. Siirsin cardgamen index.html sisällön tähän game.html:ään, niin että se on omassa
+divissään "#cardgame_container". Tämä container on oletuksena pelin alussa piilotettu display: "none".
+
+Kun taistelueventti alkaa, game.js joka vastaa levelien logiikasta kutsuu funktiota launch_cardgame joka piilottaa
+level näkymän ja näyttää cardgame näkymän. Se kutsuu card-game-sctipt.js:än start_cardgame funktiota, joka aloittaa korttipelin.
+Kutsussa on mukana argumenttina vihollisen nimi.
+
+Kun korttipeli loppuu, se voi kutsua funktiota: cardgame_finished, joka piilottaa cardgamen ja palautaa levelinäkymän.
+Tämä funktio tarvitsee parametriksi korttipelin tuloksen, jotta game.html voi käyttää sitä mustikoiden määrän päivittämiseen.
+

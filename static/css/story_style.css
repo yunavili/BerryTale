@@ -4,7 +4,7 @@
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     color: #fffaf0;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
-    background-image: url(image/background.png);  
+    background-image: url(../image/background.png);  
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -45,14 +45,14 @@
     margin-left: 4rem;
 }
 #next-arrow {
-    margin: 0 2rem 2rem 2rem;
+    margin: 0 1rem 1rem 1rem;
     align-self: flex-end;
 }
 #next-arrow img {
-    width: 5rem;
+    width: 8.5rem;
     height: auto;
     object-fit: contain;
 }
 #next-arrow:hover img {
-    content: url(image/arrow_hover.png);
+    content: url(../image/arrow_hover.png);
 }

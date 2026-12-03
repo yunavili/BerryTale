@@ -125,6 +125,12 @@ const levels = {
         
         background: "/static/image/levels/level5/level5_background.png",
         elements: [
+            {
+                id: "granny-dialog",
+                text: "Hey child! Who allowed you to gather blueberrys here?!",
+                text2: "What jokaisenoikeus? There wasnt things like that in my time. I'm calling the police",
+                action: "granny"
+            }
        ]
     }
 };

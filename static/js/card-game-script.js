@@ -123,7 +123,11 @@ function resultCounting() {
     result_loses.textContent = `Loses: ${loses}`
 }
 
-cardsRandom()
+function startCardGame(enemy){
+    // use enemy to add the right image to the fight. The enemy is etiher "bear", "joki", "ukko" or "granny".
+    cardsRandom()
+}
+
 
 between_selector.addEventListener("click", (evt) => {
     evt.preventDefault()

@@ -1,5 +1,13 @@
 "use strict";
 
+// these will be used to switch between the level and the cardgame. (hiding one, and showing other through css display)
+const main = document.querySelector("main"); // level section
+const cardgame = document.querySelector("#cardgame_container"); // cardgame section
+let currentLevel = 1;
+let basket_amount = 0;
+let has_boot = false;
+
+
 // loads the new level, without need of changing the html file. Reads the new level elements from levels.js
 function loadlevel(levelNumber) {
 
@@ -14,7 +22,17 @@ function loadlevel(levelNumber) {
         const gameObject = document.createElement("div");
         gameObject.id = element.id;
         gameObject.className = element.className;
-        
+
+        createElementContent(gameObject, element); 
+        addElementAction(gameObject, element); // add the actions (clickable functions for some elements)
+
+        main.appendChild(gameObject); // adding the element to main
+    };
+};
+
+function createElementContent(gameObject, element) {
+    
+    if (element.image) {
         const art = document.createElement("img");
         art.src = element.image;
         art.alt = element.art;
@@ -23,64 +41,90 @@ function loadlevel(levelNumber) {
             art.src = check_basket_status();
         }
         
-        gameObject.appendChild(art)
+        gameObject.appendChild(art);
+    }
 
-        // ****CLICK FUNCTIONS***
+    if (element.text) { // Creates text instead of image. Only needed in level 5 granny scene. 
+        const textbox = document.createElement("p");
+        const textbox2 = document.createElement("p");
+        textbox.innerText = element.text;
+        textbox2.innerText = element.text2;
+        gameObject.append(textbox, textbox2);
+    }
+}
+
+function addElementAction(gameObject, element) {
+
+    // COMMON ELEMENTS
+
+    if (element.action == "empty"){ // make bushes be empty after click
+        gameObject.addEventListener("click", function (evt) {
+            const img = gameObject.querySelector("img");
+            img.src = element.emptyImage;
+            add_to_the_basket(1);
+        }, {once: true});
+    }
+
+
+    if (element.action == "arrow") {
+        gameObject.addEventListener("click", function (evt) {
+            currentLevel += 1;
+            loadlevel(currentLevel);
+        }, {once: true})
+    }
+
+    // LEVEL 1 ELEMENTS 
+
+    if (element.action == "bear") {
+        gameObject.addEventListener("click", function (evt) {
+            const img = gameObject.querySelector("img");
+            img.src = element.emptyImage;
+
+            // creating bear
+            const bear = document.createElement("img")
+            bear.src = element.bearImage;   
+            bear.id = "bear";
+            gameObject.appendChild(bear);
+            sessionStorage.setItem("currentLevel", currentLevel);
+            launch_cardgame("bear"); 
+            add_to_the_basket(1);
         
-        // COMMON ELEMENTS
-        if (element.action == "empty"){ // make bushes be empty after click
-            gameObject.addEventListener("click", function (evt) {
-                const img = gameObject.querySelector("img");
-                img.src = element.emptyImage;
-                add_to_the_basket(1);
-            }, {once: true});
-        }
- 
+        }, { once: true });
+    } 
 
-        if (element.action == "arrow") {
-            gameObject.addEventListener("click", function (evt) {
-                currentLevel += 1;
-                loadlevel(currentLevel);
-            }, {once: true})
-        }
+    // LEVEL 3 ELEMENTS
 
-        // LEVEL 1 ELEMENTS 
+    if (element.action == "boot") { // creates animation for the boot
+        gameObject.addEventListener("click", function (evt) {
+            gameObject.style.animation = "collect 0.5s forwards";
+            has_boot = true;
+        }, {once: true})
+    }
 
-       if (element.action == "bear") {
-            gameObject.addEventListener("click", function (evt) {
-                const img = gameObject.querySelector("img");
-                img.src = element.emptyImage;
+    // LEVEL 4 ELEMENTS
 
-                // creating bear
-                const bear = document.createElement("img")
-                bear.src = element.bearImage;   
-                bear.id = "bear";
-                gameObject.appendChild(bear);
-                /// bear event here !!
-                add_to_the_basket(1);
-            
-            }, { once: true });
-        } 
+    if(element.action == "ukko") { // creates dialog for ukko
+        gameObject.addEventListener("click", ukko_dialog, {once:true});
+    }
 
-        // LEVEL 3 ELEMENTS
+    // LEVEL 5 ELEMENTS
 
-        if (element.action == "boot") { // creates animation for the boot
-            gameObject.addEventListener("click", function (evt) {
-                gameObject.style.animation = "collect 0.5s forwards";
-                has_boot = true;
-            }, {once: true})
-        }
+    if(element.action == "granny") {
+        const fightButton = document.createElement("button")
+        fightButton.id = "fightButton"
+        fightButton.className = "dialog";
+        fightButton.textContent = "Fight";
+        gameObject.appendChild(fightButton);
+        const arrow = document.querySelector("#arrow");
+        arrow.style.display = "none"; // hide the arrow 
 
-        // LEVEL 4 ELEMENTS
-
-        if(element.action == "ukko") { // creates dialog for ukko
-            gameObject.addEventListener("click", ukko_dialog, {once:true});
-        }
-
-        main.appendChild(gameObject); // adding the element to main
-        
-    };
-};
+        fightButton.addEventListener("click", function (evt) {
+            launch_cardgame("granny");
+            arrow.style.display = "block"; // show arrow again after fight
+        })
+    }
+    
+}
 
 function ukko_dialog (evt) {
 
@@ -114,26 +158,30 @@ function ukko_dialog (evt) {
             dialog1.remove();
             }
     })
+
+    dialog2.addEventListener("click", function (evt){
+        launch_cardgame("ukko");
+    })
 }
 
 function check_basket_status () {
 
     if (basket_amount == 0) {
         return "/static/image/levels/common/basket_empty.png";  
-    } else if (basket_amount == 1) {
+    } else if (basket_amount > 0 && basket_amount < 4) {
         return "/static/image/levels/common/basket_some.png";
-    } else if (basket_amount == 2) {
+    } else if (basket_amount > 3 && basket_amount < 7) {
         return "/static/image/levels/common/basket_medium.png";
-    } else if (basket_amount == 3) {
+    } else if (basket_amount > 6 && basket_amount < 10) {
         return "/static/image/levels/common/basket_almost_full.png";
-    } else if (basket_amount >= 3) {
+    } else if (basket_amount >= 10) {
         return "/static/image/levels/common/basket_full.png";
     }
 }
 
 function add_to_the_basket () {
     const berry_basket = document.querySelector("#berry-basket img");
-        basket_amount += 1;
+        basket_amount += 2;
         berry_basket.src = check_basket_status();
 };
 
@@ -143,9 +191,17 @@ function remove_from_the_basket (amount) {
         berry_basket.src = check_basket_status();
 }
 
+function launch_cardgame(enemy) {
+    main.style.display = "none"; // hides the level
+    cardgame.style.display = "flex"; // shows the cardgame
+    start_cardgame(enemy);
+}
 
-const main = document.querySelector("main");
-let currentLevel = 1;
-let basket_amount = 0;
-let has_boot = false;
+function cardgame_finished(result) { // this should be used for returning from cardgame to the levels
+    cardgame.style.display = "none"; // hides the cardgame
+    main.style.display = "flex"; // shows the level
+    console.log("Cardgame result:", result) // for testing, later will add or remove blueberries based on result
+}
+
+
 loadlevel(currentLevel);
