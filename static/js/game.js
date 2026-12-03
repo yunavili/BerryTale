@@ -79,12 +79,8 @@ function addElementAction(gameObject, element) {
             gameObject.appendChild(bear);
             sessionStorage.setItem("currentLevel", currentLevel);
             
-            const game = document.querySelector("main");
-            const cardgame = document.querySelector("#cardgame_container");
-            game.style.display = "none";
-            cardgame.style.display = "flex";
-        
-            sessionStorage.getItem("currentLevel");
+            main.style.display = "none"; // hides the level
+            cardgame.style.display = "flex"; // shows the cardgame
             add_to_the_basket(1);
         
         }, { once: true });
@@ -116,9 +112,9 @@ function addElementAction(gameObject, element) {
         const arrow = document.querySelector("#arrow");
         arrow.style.display = "none"; // hide the arrow 
 
-
         fightButton.addEventListener("click", function (evt) {
-            // Granny Fight event
+            main.style.display = "none"; // hides the level
+            cardgame.style.display = "flex"; // shows the cardgame
             arrow.style.display = "block"; // show arrow again after fight
         })
     }
@@ -157,6 +153,11 @@ function ukko_dialog (evt) {
             dialog1.remove();
             }
     })
+
+    dialog2.addEventListener("click", function (evt){
+        main.style.display = "none"; // hides the level
+        cardgame.style.display = "flex"; // shows the cardgame
+    })
 }
 
 function check_basket_status () {
@@ -186,8 +187,10 @@ function remove_from_the_basket (amount) {
         berry_basket.src = check_basket_status();
 }
 
+// these will be used to switch between the level and the cardgame. (hiding one, and showing other through css display)
+const main = document.querySelector("main"); // level section
+const cardgame = document.querySelector("#cardgame_container"); // cardgame section
 
-const main = document.querySelector("main");
 let currentLevel = 1;
 let basket_amount = 0;
 let has_boot = false;
