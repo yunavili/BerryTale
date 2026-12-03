@@ -77,7 +77,14 @@ function addElementAction(gameObject, element) {
             bear.src = element.bearImage;   
             bear.id = "bear";
             gameObject.appendChild(bear);
-            /// bear event here !!
+            sessionStorage.setItem("currentLevel", currentLevel);
+            
+            const game = document.querySelector("main");
+            const cardgame = document.querySelector("#cardgame_container");
+            game.style.display = "none";
+            cardgame.style.display = "flex";
+        
+            sessionStorage.getItem("currentLevel");
             add_to_the_basket(1);
         
         }, { once: true });
@@ -154,7 +161,6 @@ function ukko_dialog (evt) {
 
 function check_basket_status () {
 
-    console.log(basket_amount); // remove
     if (basket_amount == 0) {
         return "/static/image/levels/common/basket_empty.png";  
     } else if (basket_amount > 0 && basket_amount < 4) {

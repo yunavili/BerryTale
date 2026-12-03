@@ -11,7 +11,7 @@ body {
     background-color: aquamarine;
 }
 
-main {
+main, #cardgame_container {
     position: relative;
     display: flex;
     width: 1000px;
