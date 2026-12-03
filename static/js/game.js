@@ -106,10 +106,13 @@ function addElementAction(gameObject, element) {
         fightButton.className = "dialog";
         fightButton.textContent = "Fight";
         gameObject.appendChild(fightButton);
+        const arrow = document.querySelector("#arrow");
+        arrow.style.display = "none"; // hide the arrow 
 
 
         fightButton.addEventListener("click", function (evt) {
             // Granny Fight event
+            arrow.style.display = "block"; // show arrow again after fight
         })
     }
     
