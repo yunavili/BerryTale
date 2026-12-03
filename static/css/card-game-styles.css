@@ -17,7 +17,7 @@ main {
     width: 1000px;
     height: 650px;
     border: 2px solid red; /* Colors just for the clearer view, can be removed later*/
-    background-image: url("background.jpeg");
+    background-image: url("../image/background.jpeg");
     overflow: hidden;
 }
 
