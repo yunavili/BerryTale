@@ -19,22 +19,28 @@
         <div id="cardgame_container">  <!--- this container is hidden and shown only when card-game is starting-->
             <div class="game_display">
                 <div class="game_description">
-                    <p>You got two cards. 
+                    <p>You got two cards of total amount of 25. 
                         Now choose whether the opponent has a number between those or from the outside. 
                         You can only win if you guess correctly.</p>
                 </div>
+                <p id="result_window">RESULT!</p>
                 <div id="action_side" class="action_side">
-                    <img src="static/imageopponent-test.jpg" class="opponent_picture"></img>
+                    <img src="../image/opponent-test.jpg" id="opponent_picture"></img>
+                    <p id="opponent_name">Dog</p>
                     <div class="cards_display">
                         <p id="card_1">1</p>
                         <p id="card_2">2</p>
                     </div>
-                    <div class="card_selector">
+                    <div id="card_selector">
                         <p id="selector_between">BETWEEN</p>
                         <p id="selector_beyond">BEYOND</p>
                     </div>
+                    <div id="result_count">
+                        <p id="result_win">Wins: 0</p>
+                        <p id="result_lose">Loses: 0</p>
+                    </div>
                 </div>
-            </div>
+             </div>
         </div>
     </body>
 </html>
