@@ -41,6 +41,8 @@ def read_scores():
 def save_score(name, berries):
     scores = read_scores()
     scores.append({"name": name, "berries": berries})
+    # create the data folder if it does not exist yet
+    os.makedirs("data", exist_ok=True)
     with open(data_file, 'w', encoding="utf-8") as file:
         json.dump(scores, file, indent=4)
 
@@ -85,8 +87,28 @@ def api_game_result():
 def api_score():
     data = request.get_json(silent=True)
     if data is None:
-        return{"message": "Invalid JSON", "status": 400}
-    return {"message": "Got it", "status":200}  
+        return {"message": "Invalid JSON"}, 400
+
+    name = data.get('name')
+    if not name:
+        name = current_player
+        
+    berries = data.get('berries')
+    if not name or berries is None:
+        return {'message': 'Missing name or berries'}
+
+    berries = int(berries)
+    if berries < 0:
+        return {'message': 'berries cannot be negative number'}, 400
+
+    save_score(name, berries)
+    return {'message': 'saved'}
+
+#errors
+
+@app.errorhandler(404)
+def not_found(e):
+    return {'message': 'not found'}, 404
 
 if __name__ == '__main__':
     app.run(use_reloader=True, host='127.0.0.1', port=3000)
