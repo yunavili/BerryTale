@@ -89,7 +89,7 @@ function addElementAction(gameObject, element) {
             bear.src = element.bearImage;   
             bear.id = "bear";
             gameObject.appendChild(bear);
-            
+
             bear.addEventListener("animationend", function () {  // makes the game finish the animation before cardgame
                 launch_cardgame("bear");
             });
@@ -212,7 +212,7 @@ function remove_from_the_basket (amount) {
 function launch_cardgame(enemy) {
     main.style.display = "none"; // hides the level
     cardgame.style.display = "flex"; // shows the cardgame
-    start_cardgame(enemy);  
+    startCardGame(enemy);  
 }
 
 function cardgame_finished(result) { // this should be used for returning from cardgame to the levels
