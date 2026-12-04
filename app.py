@@ -86,7 +86,11 @@ def api_score():
     data = request.get_json(silent=True)
     if data is None:
         return{"message": "Invalid JSON", "status": 400}
-    return {"message": "Got it", "status":200}  
+
+    berries = data.get("berries")
+    save_score(current_player, berries)
+    
+    return {"redirect": "static/html/result.html"}  
 
 if __name__ == '__main__':
     app.run(use_reloader=True, host='127.0.0.1', port=3000)

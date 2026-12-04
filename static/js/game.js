@@ -134,11 +134,17 @@ function addElementAction(gameObject, element) {
         fightButton.textContent = "Fight";
         gameObject.appendChild(fightButton);
         const arrow = document.querySelector("#arrow");
-        arrow.style.display = "none"; // hide the arrow 
+        // removing arrow functionalities for testing
+        // arrow.style.display = "none"; // hide the arrow 
 
         fightButton.addEventListener("click", function (evt) {
             launch_cardgame("granny");
-            arrow.style.display = "block"; // show arrow again after fight
+            //arrow.style.display = "block"; // show arrow again after fight
+            
+        })
+
+        arrow.addEventListener("click", function (evt) {
+            save_score();
         })
     }
     
@@ -222,12 +228,15 @@ function cardgame_finished(result) { // this should be used for returning from c
     console.log("Cardgame result:", result) // for testing, later will add or remove blueberries based on result
 }
 
-async function end_the_game() {
-    const response = await fetch("/save_game_result", {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({ berries: basket_amount })
+async function save_score() {
+    const response = await fetch("/api/score", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ berries: basket_amount })
     });
+    const data = await response.json();
+
+    window.location.href = data.redirect;
 }
 
 
