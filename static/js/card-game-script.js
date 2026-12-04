@@ -27,9 +27,9 @@ let loses = 0
 
 const enemies = {
     bear: {name: "Bear", image:"../image/levels/level1/bear.png"},
-    joki: {name: "Joki", image:"../image/levels/level4/ukko1.png"},
-    ukko: {name: "Ukko", image:"../image/levels/level5/level5_background.png"},
-    granny: {name: "Granny", image: "../image/mom_angry.png"},
+    joki: {name: "Joki", image:"../image/levels/level2/level2_background.png"},
+    ukko: {name: "Ukko", image:"../image/levels/level5/ukko1.png"},
+    granny: {name: "Granny", image: "../image/levels/level5/level5_background.png"},
 };
 
 
