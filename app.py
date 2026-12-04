@@ -19,16 +19,20 @@ def run_file(filename):
     return send_from_directory('static', filename)
 
 #name
-@app.route('/URL')
-def set_player_name():
+@app.route('/api/player-name', methods=["GET", "POST"])
+def api_player_name():
     global current_player
-    name = request.args.get("player-name", "").strip()
-
-    if name == '':
-        return {'message': 'invalid player-name'}
     
-    current_player = name
-    return redirect('/static/html/story.html')
+    if request.method == "POST":
+        name = request.form.get("player-name", "").strip()
+
+        if name == '':
+            return {'message': 'invalid player-name'}
+    
+        current_player = name
+        return redirect('/static/html/story.html')
+
+    return {"name": current_player}
 
 #score storage
 def read_scores():
@@ -53,10 +57,6 @@ def get_sorted_scores():
     return scores
 
 #api-endpoints
-
-@app.route('/api/player-name')
-def api_player_name():
-    return {"name": current_player}
 
 @app.route('/api/leaderboard')
 def api_leaderboard():
