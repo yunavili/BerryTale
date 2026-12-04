@@ -1,4 +1,4 @@
-/* All styles go here */
+
 * {
     box-sizing: border-box;
 }
@@ -17,7 +17,7 @@ main {
     width: 1000px;
     height: 650px;
     border: 2px solid red; /* Colors just for the clearer view, can be removed later*/
-    background-image: url("background.jpeg");
+    background-image: url("../image/background.jpeg");
     overflow: hidden;
 }
 
@@ -27,16 +27,16 @@ main p {
 
 /* Card game styles */
 
+#cardgame_container {
+    display: none;
+}
+
 .game_display {
     display: flex;
     justify-content: space-evenly;
     align-items: center;
     height: 100%;
     width: 100%;
-    
-    
-    
-
 }
 
 .game_description {
@@ -66,28 +66,26 @@ main p {
 
 }
 
-.result_display {
-display: flex; 
-align-items: center; 
-justify-content: center;
-}
 
-.result_window {
-background-color: lightgreen;
+#result_window {
+display: flex;
+visibility: hidden;
 border-radius: 30px;
 height: 200px; 
 width: 400px; 
-display: flex;
+
 align-items: center; 
 justify-content: center;
+text-align: center;
+position: fixed;
+
+margin-left: 300px;
+
 
 font-size: 40px;
 }
 
-
-
-
-.opponent_picture {
+#opponent_picture {
     background-color: rgb(159, 81, 25);
     height: 100px;
     width: 100px;
@@ -100,22 +98,13 @@ font-size: 40px;
 
 }
 
-#game_result_window {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0px;
-    
-    width: 200px;
-    height: 50px;
 
-    font-size: 2rem;
+#opponent_name {
+    position: fixed;
+    top: 120px;
 
-    border-radius: 20px;
+    font-size: 1.5rem;
 }
-
-
-
 
 .cards_display {
     display: flex;
@@ -146,7 +135,7 @@ font-size: 40px;
 
 
 
-.card_selector {
+#card_selector {
     display:flex;
     
     gap: 100px;
@@ -168,6 +157,7 @@ font-size: 40px;
     width: 200px;
 
     margin: 0px;
+    
     font-weight: bold;
     transition-duration: 0.4s;
 
@@ -179,3 +169,17 @@ font-size: 40px;
     transform: translateY(-10px);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
 }
+
+#result_count {
+    display: flex;
+    visibility: hidden;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: rgb(215, 183, 159);
+    border-radius: 20px;
+
+    width: 200px;
+}
+

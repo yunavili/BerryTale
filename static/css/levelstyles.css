@@ -2,7 +2,7 @@ main {
     background-size: cover;
 }
 
-div {
+main div {
     width: 100%;
     position: absolute;
     width: fit-content;

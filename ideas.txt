@@ -11,14 +11,6 @@ app.py:n mahdollisest funktioit:
 /start_game @app.route(/"start_game")
 <- aloitta pelin start ruutujen jälkeen eli käytetään game.html:n lataamiseen. Esim return redirect('/static/game.html')
 
-/start_cardgame jonka @app.route("/start_cardgame)
-<- aloittaa korttipelin ja hakee vihollisen ja tallentaa sen. Vihollisen tieto tulee tänne esim. linkin parametreista
-kuten <a href="/start_cardgame?enemy=Ukko">. Myöhemmin cardgame.js voi käyttää tätä tietoa fetchina get_enemy funktion kautta
-
-/load_game jonka @app.route("/load_level")
-<- vie takaisin levellille korttipelin jälkeen, esim return redirect('/static/game.html'). Tallentaa korttipelin "pisteet".
-Samalla tavalla game.js voi myöhemin hakea nämä tiedot serveriltä
-
 /serve_static jonka app.route("/static/<path:filename>")
 <- avaa static tiedostot Esim: return send_from_directory('static', filename). Käytetään muissa funktioissa.
 
@@ -30,12 +22,6 @@ Samalla tavalla game.js voi myöhemin hakea nämä tiedot serveriltä
 /get_leaderboard jonka @app.route("/get_leaderboard)
 <- palauttaa pelaajien tulokset JSON muodossa. Leaderboard.js läjittelee tulokset marjojan määrän mukaan, näyttää viisi parasta pelaajaa ja laskee pelaajan sijoituksen.
 
-/get_score jonka @app.route("/get_score")
-<- palauttaa korttipelin pisteet esim JSON muodossa, tarvitaa leveleissä korttipelin jälkeen
-
-/get_enemy @app.route("/get_enemy")
-<-- palauttaa vihollisen nimen esim JSON muodossa, tarvitaan cardgamessa
-
 /save_game_result jonka @app.route("/save_game_result, methods=["POST"] )
 <- tallentaa pelin lopputuloksen, marjojen määrän esimerkiksi. Game.js lähettää tuloksen ennen endscreen.html siirtymistä.
 
@@ -43,13 +29,19 @@ Samalla tavalla game.js voi myöhemin hakea nämä tiedot serveriltä
 <- palauttaa nykyisen pelaajan nimen, marjojen määrä. Endscreen.js hakee tiedot ja näyttää voiton tai häviön. 
 Leaderboard.js käyttää samoja tietoja pelaajan oman tuloksen näyttämiseen.
 
---- sen lisäksi jotain saman tyylistä pelin lopetukseen ---
+------------------------- CARDGAME LEVELS LOGIIKKA -----------------------------
 
+Levelit toimivat game.html:n main tagin alla. Siirsin cardgamen index.html sisällön tähän game.html:ään, niin että se on omassa
+divissään "#cardgame_container". Tämä container on oletuksena pelin alussa piilotettu display: "none".
 
-Tämä meinaa sitä että eri osoiden loppuun pitää lisätä oikeat linkit esim kun aloitussivulta siirrytään peliin niin siinä napissa voisi olla:
- <a href="/start_game">
- tai mun levelien fight kohdissa
- <a href="/start_cardgame?enemy=Ukko">
- tai cardgamen lopussa
- <a href="/load_game?score=2">
+Kun taistelueventti alkaa, game.js joka vastaa levelien logiikasta kutsuu funktiota launch_cardgame joka piilottaa
+level näkymän ja näyttää cardgame näkymän. Se kutsuu card-game-sctipt.js:än start_cardgame funktiota, joka aloittaa korttipelin.
+Kutsussa on mukana argumenttina vihollisen nimi.
 
+Kun korttipeli loppuu, se voi kutsua funktiota: cardgame_finished, joka piilottaa cardgamen ja palautaa levelinäkymän.
+Tämä funktio tarvitsee parametriksi korttipelin tuloksen, jotta game.html voi käyttää sitä mustikoiden määrän päivittämiseen.
+
+--------------YUNA NOTES---------------
+tarvitsen game.js:lla:
+fetch("/api/score", {…berries: basket_amount…}) 
+tai jotakin tallainen
