@@ -90,7 +90,7 @@ def api_score():
     berries = data.get("berries")
     save_score(current_player, berries)
     
-    return {"redirect": "static/html/result.html"}  
+    return {"redirect": "static/html/endscreen.html"}  
 
 if __name__ == '__main__':
     app.run(use_reloader=True, host='127.0.0.1', port=3000)
