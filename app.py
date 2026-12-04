@@ -45,6 +45,9 @@ def read_scores():
 def save_score(name, berries):
     scores = read_scores()
     scores.append({"name": name, "berries": berries})
+    # create the data folder if it does not exist yet
+    # (the server must work from a clean clone, e.g. on Render)
+    os.makedirs("data", exist_ok=True)
     with open(data_file, 'w', encoding="utf-8") as file:
         json.dump(scores, file, indent=4)
 
