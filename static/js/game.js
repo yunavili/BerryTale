@@ -73,7 +73,7 @@ function addElementAction(gameObject, element) {
                     currentLevel += 1;
                     loadlevel(currentLevel);
                 } else {
-                    console.log("testi");
+                    finish_the_game();
                 }
             }, {once: true})
     }
@@ -139,17 +139,11 @@ function addElementAction(gameObject, element) {
         fightButton.textContent = "Fight";
         gameObject.appendChild(fightButton);
         const arrow = document.querySelector("#arrow");
-        // removing arrow functionalities for testing
-        // arrow.style.display = "none"; // hide the arrow 
+        arrow.style.display = "none"; // hide the arrow 
 
         fightButton.addEventListener("click", function (evt) {
             launch_cardgame("granny");
-            //arrow.style.display = "block"; // show arrow again after fight
-            
-        })
-
-        arrow.addEventListener("click", function (evt) {
-            save_score();
+            arrow.style.display = "block"; // show arrow again after fight            
         })
     }
     
@@ -270,7 +264,7 @@ function cardgame_finished(berrie_amount) {
     }
 }
 
-async function save_score() {
+async function finish_the_game() {
     const response = await fetch("/api/score", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
