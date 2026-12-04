@@ -4,3 +4,4 @@ _pycache__/
 .env
 testing/
 .DS_Store
+data/
