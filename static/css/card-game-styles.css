@@ -1,4 +1,4 @@
-/* All styles go here */
+
 * {
     box-sizing: border-box;
 }
@@ -32,7 +32,6 @@ main p {
 }
 
 .game_display {
-
     display: flex;
     justify-content: space-evenly;
     align-items: center;
@@ -69,15 +68,15 @@ main p {
 
 
 #result_window {
-display: none;
-
+display: flex;
+visibility: hidden;
 border-radius: 30px;
 height: 200px; 
 width: 400px; 
 
 align-items: center; 
 justify-content: center;
-
+text-align: center;
 position: fixed;
 
 margin-left: 300px;
@@ -86,7 +85,7 @@ margin-left: 300px;
 font-size: 40px;
 }
 
-.opponent_picture {
+#opponent_picture {
     background-color: rgb(159, 81, 25);
     height: 100px;
     width: 100px;
@@ -97,6 +96,14 @@ font-size: 40px;
     border-radius: 20px;
     
 
+}
+
+
+#opponent_name {
+    position: fixed;
+    top: 120px;
+
+    font-size: 1.5rem;
 }
 
 .cards_display {
@@ -150,6 +157,7 @@ font-size: 40px;
     width: 200px;
 
     margin: 0px;
+    
     font-weight: bold;
     transition-duration: 0.4s;
 
