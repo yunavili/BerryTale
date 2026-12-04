@@ -199,6 +199,7 @@ function check_basket_status () {
 
 function add_to_the_basket () {
     const berry_basket = document.querySelector("#berry-basket img");
+        document.createElement("img")
         basket_amount += 2;
         berry_basket.src = check_basket_status();
 };
@@ -219,6 +220,14 @@ function cardgame_finished(result) { // this should be used for returning from c
     cardgame.style.display = "none"; // hides the cardgame
     main.style.display = "flex"; // shows the level
     console.log("Cardgame result:", result) // for testing, later will add or remove blueberries based on result
+}
+
+async function end_the_game() {
+    const response = await fetch("/save_game_result", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ berries: basket_amount })
+    });
 }
 
 
