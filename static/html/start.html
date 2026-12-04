@@ -20,10 +20,10 @@
             <!-- collect player's name after clicking the start button -->
             <dialog id="name-input">
                 <h2>Enter your name</h2>
-                <!-- TODO: URL matches the Flask route? -->
-                <form action="/URL" method="get">
+                <!--Send the player's name to Flask and redirect to the story page-->
+                <form action="/api/player-name" method="post">
                     <label for="player-name">Player name: </label>
-                    <input id="player-name" type="text" name="player-name">
+                    <input id="player-name" type="text" name="player-name" required>
                     <button type="submit">Submit</button>
                 </form>
             </dialog>
