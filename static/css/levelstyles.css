@@ -41,6 +41,32 @@ img:hover {
     width: 150px;
 }
 
+#berry_message_container {
+    position: absolute;
+    top: 4%;
+    left: 65%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: fit-content;
+    z-index: 4;
+}
+
+#berries-textbox {
+    position: relative;
+    width: fit-content;
+    height: fit-content;
+    color: rgb(111, 107, 107);
+    border: 3px solid #365a3b;
+    background-color: beige;
+    border-radius: 1rem;
+    box-shadow: 0 3px 0 #304e2b;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
 /* Level 1 */
 
 #normal-bush1 {
@@ -227,3 +253,4 @@ img:hover {
     left: 1%;
     top: 110%;
 }
+

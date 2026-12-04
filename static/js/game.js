@@ -3,6 +3,7 @@
 // these will be used to switch between the level and the cardgame. (hiding one, and showing other through css display)
 const main = document.querySelector("main"); // level section
 const cardgame = document.querySelector("#cardgame_container"); // cardgame section
+const berry_message_container = document.querySelector("#berry_message_container");
 let currentLevel = 1;
 let basket_amount = 0;
 let has_boot = false;
@@ -61,7 +62,7 @@ function addElementAction(gameObject, element) {
         gameObject.addEventListener("click", function (evt) {
             const img = gameObject.querySelector("img");
             img.src = element.emptyImage;
-            add_to_the_basket(1);
+            add_to_the_basket(2);
         }, {once: true});
     }
 
@@ -93,8 +94,6 @@ function addElementAction(gameObject, element) {
             bear.addEventListener("animationend", function () {  // makes the game finish the animation before cardgame
                 launch_cardgame("bear");
             });
-
-            add_to_the_basket(1);
         
         }, { once: true });
     } 
@@ -203,10 +202,23 @@ function check_basket_status () {
     }
 }
 
-function add_to_the_basket () {
+function add_to_the_basket (amount) {
+
+    // creates info about getting berries
+    const textbox = document.createElement("div");
+    textbox.id = "berries-textbox"
+    const text = document.createElement("p");
+    text.innerText = `You got ${amount}l of berries`
+    textbox.appendChild(text);
+    berry_message_container.appendChild(textbox);
+    setTimeout(() => {  
+        berry_message_container.removeChild(textbox);   
+    }, 2000);
+
+    basket_amount += amount;
+
+    // updates the basket art
     const berry_basket = document.querySelector("#berry-basket img");
-        document.createElement("img")
-        basket_amount += 2;
         berry_basket.src = check_basket_status();
 };
 
@@ -218,6 +230,7 @@ function remove_from_the_basket (amount) {
 
 function launch_cardgame(enemy) {
     main.style.display = "none"; // hides the level
+    berry_message_container.style.display = "none"; // hides the berry messages
     cardgame.style.display = "flex"; // shows the cardgame
     startCardGame(enemy);  
 }
@@ -225,7 +238,8 @@ function launch_cardgame(enemy) {
 function cardgame_finished(result) { // this should be used for returning from cardgame to the levels
     cardgame.style.display = "none"; // hides the cardgame
     main.style.display = "flex"; // shows the level
-    console.log("Cardgame result:", result) // for testing, later will add or remove blueberries based on result
+    berry_message_container.style.display = "flex"; // shoes the berry messages
+    add_to_the_basket(result)
 }
 
 async function save_score() {
