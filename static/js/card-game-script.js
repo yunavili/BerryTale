@@ -22,6 +22,8 @@ let win_check = true
 
 let wins = 0
 let loses = 0
+let waiting = false  // true while a result is on screen, clicks are ignored
+
 
 // Enemies
 
@@ -128,7 +130,6 @@ function show_result(number) {
     console.log(wins, loses)
     
     }
- 
 }
 
 // makes the score visible and changes it
@@ -138,52 +139,69 @@ function roundResultCounting() {
     result_loses.textContent = `Loses: ${loses}`
 }
 
+//final fight trsult and return to the main game
+function gameResutDisplay() {
+    result_window.textContent = `FIGHT IS OVER! ${wins} wins, ${loses} loses`
+
+    setTimeout(function () {
+        resultToCards()
+        const fight_wins = wins
+        wins = 0
+        loses = 0
+        result_count.style = "visibility: hidden"
+        cardgame_finished(fight_wins)
+        waiting = false
+    }, 2500)
+}
+
 function startCardGame(enemy){
     // use enemy to add the right image to the fight. The enemy is etiher "bear", "joki", "ukko" or "granny".
     cardsRandom()
 }
 
-
 cardsRandom()
-
-
 
 
 // these two play the game 
 between_selector.addEventListener("click", (evt) => {
     evt.preventDefault()
+    if (waiting) return   // a result is on screen, clicks wait
+
     playBetween()
     roundResultCounting()
-    if(wins === 3 || loses === 3) {
-    gameResutDisplay()
-} else {
-    setTimeout(function () {
-    resultToCards()
-    
-    cardsRandom()
-    }, 2500)
-}
-    
-    
 
+    if (wins >= 3 || loses >= 3) {
+        waiting = true
+        gameResutDisplay()
+    } else {
+        waiting = true
+        setTimeout(function () {
+            resultToCards()
+            cardsRandom()
+            waiting = false
+        }, 2500)
+    }
 })
 
 beyond_selector.addEventListener("click", (evt) => {
     evt.preventDefault()
+    if (waiting) return   // a result is on screen, clicks wait
+
     playBeyond()
     roundResultCounting()
-    if(wins === 3 || loses === 3) {
+
+    if(wins >= 3 || loses >= 3) {
+    waiting = true
     gameResutDisplay()
 } else {
+    waiting = true
     setTimeout(function () {
     resultToCards()
     
     cardsRandom()
+    waiting = false
     }, 2500)
 }
-    
-    
-
 })
 
 

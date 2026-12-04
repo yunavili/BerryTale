@@ -92,7 +92,7 @@ function addElementAction(gameObject, element) {
 
             bear.addEventListener("animationend", function () {  // makes the game finish the animation before cardgame
                 launch_cardgame("bear");
-            });
+            }, { once: true });   // fires only once, otherwise the animation restarts when the level is shown again and launches the cardgame a second time
 
             add_to_the_basket(1);
         
