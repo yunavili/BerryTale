@@ -62,16 +62,16 @@ const levels = {
                 image: "/static/image/levels/common/bush1.png", // default image
                 emptyImage: "/static/image/levels/common/bush1_empty.png", // image after click
                 alt: "bush",    
-                action: "empty"
-            },
+                action: "joki"
+                },
             {
                 id: "river-bush2",
                 className: "bushes",
                 image: "/static/image/levels/common/bush2.png", // default image
                 emptyImage: "/static/image/levels/common/bush2_empty.png", // image after click
                 alt: "bush",    
-                action: "empty"
-            },
+                action: "joki"
+                },
             {
                 id: "river-bush3",
                 className: "bushes",
