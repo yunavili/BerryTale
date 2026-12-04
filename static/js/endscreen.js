@@ -15,7 +15,7 @@ function showResult(result) {
 //Load the player's result
 async function loadGameResult() {
     try {
-        // TODO: API URL matches the Flask route?
+        // fetch player's result by Flask API
         const response = await fetch("/api/game-result");
         
         if(!response.ok) {
@@ -31,11 +31,4 @@ async function loadGameResult() {
     }
 }
 
-// loadGameResult();
-
-// test data, remove when Flask is connected
-const testResult = {
-    name: "Anna",
-    berries: 9
-};
-showResult(testResult);
+loadGameResult();
