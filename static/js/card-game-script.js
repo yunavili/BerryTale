@@ -27,9 +27,9 @@ let loses = 0
 
 const enemies = {
     bear: {name: "Bear", image:"../image/levels/level1/bear.png"},
-    joki: {name: "Joki", image:"../image/levels/level4/ukko1.png"},
-    ukko: {name: "Ukko", image:"../image/levels/level5/level5_background.png"},
-    granny: {name: "Granny", image: "../image/mom_angry.png"},
+    joki: {name: "Joki", image:"../image/levels/level2/level2_background.png"},
+    ukko: {name: "Ukko", image:"../image/levels/level5/ukko1.png"},
+    granny: {name: "Granny", image: "../image/levels/level5/level5_background.png"},
 };
 
 
@@ -138,22 +138,8 @@ function roundResultCounting() {
     result_loses.textContent = `Loses: ${loses}`
 }
 
-function gameResutDisplay() {
-    if (wins > loses) {
-    result_window.style.backgroundColor = "lightgreen"
-    result_window.textContent = `YOU WIN THE GAME. + BERRIES`
-    } else if (wins < loses) {
-    result_window.style.backgroundColor = "red"
-    result_window.textContent = `YOU LOSE THE GAME. - BERRIES`
-    }
-    
-}
-
-// use enemy to add the right image to the fight. The enemy is either "bear", "joki", "ukko" or "granny".
 function startCardGame(enemy){
-    enemy = enemy.toLowerCase()
-    enemy_picture.src = enemies[enemy].image
-    enemy_name.textContent = enemies[enemy].name
+    // use enemy to add the right image to the fight. The enemy is etiher "bear", "joki", "ukko" or "granny".
     cardsRandom()
 }
 

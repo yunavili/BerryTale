@@ -89,7 +89,6 @@ function addElementAction(gameObject, element) {
             bear.src = element.bearImage;   
             bear.id = "bear";
             gameObject.appendChild(bear);
-            sessionStorage.setItem("currentLevel", currentLevel);
 
             bear.addEventListener("animationend", function () {  // makes the game finish the animation before cardgame
                 launch_cardgame("bear");
@@ -99,6 +98,17 @@ function addElementAction(gameObject, element) {
         
         }, { once: true });
     } 
+
+    // LEVEL 2 ELEMENTS
+
+    if (element.action == "joki") {
+        gameObject.addEventListener("click", function (evt) {
+            const img = gameObject.querySelector("img");
+            img.src = element.emptyImage;
+            launch_cardgame("joki");        
+        }, { once: true });
+    } 
+
 
     // LEVEL 3 ELEMENTS
 
@@ -202,7 +212,7 @@ function remove_from_the_basket (amount) {
 function launch_cardgame(enemy) {
     main.style.display = "none"; // hides the level
     cardgame.style.display = "flex"; // shows the cardgame
-    start_cardgame(enemy);  
+    startCardGame(enemy);  
 }
 
 function cardgame_finished(result) { // this should be used for returning from cardgame to the levels
