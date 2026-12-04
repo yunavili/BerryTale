@@ -36,7 +36,7 @@ function createElementContent(gameObject, element) {
     if (element.image) {
         const art = document.createElement("img");
         art.src = element.image;
-        art.alt = element.art;
+        art.alt = element.alt;
 
         if (gameObject.id == "berry-basket") { // keep the right artwork on berry-basket when changing level
             art.src = check_basket_status();
