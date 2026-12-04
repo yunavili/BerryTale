@@ -223,6 +223,16 @@ function add_to_the_basket (amount) {
 };
 
 function remove_from_the_basket (amount) { 
+    const textbox = document.createElement("div");
+    textbox.id = "berries-textbox"
+    const text = document.createElement("p");
+    text.innerText = `You lost ${amount}l of berries`
+    textbox.appendChild(text);
+    berry_message_container.appendChild(textbox);
+    setTimeout(() => {  
+        berry_message_container.removeChild(textbox);   
+    }, 2000);
+
     const berry_basket = document.querySelector("#berry-basket img");
         basket_amount -= amount;
         berry_basket.src = check_basket_status();
