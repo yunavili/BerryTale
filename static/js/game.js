@@ -93,7 +93,7 @@ function addElementAction(gameObject, element) {
 
             bear.addEventListener("animationend", function () {  // makes the game finish the animation before cardgame
                 launch_cardgame("bear");
-            });
+            }, {once: true});
         
         }, { once: true });
     } 
