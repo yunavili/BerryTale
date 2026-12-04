@@ -195,6 +195,7 @@ function ukko_dialog (evt) {
 
 function check_basket_status () {
 
+    console.log("basket amount:", basket_amount);
     if (basket_amount == 0) {
         return "/static/image/levels/common/basket_empty.png";  
     } else if (basket_amount > 0 && basket_amount < 4) {
@@ -240,7 +241,11 @@ function remove_from_the_basket (amount) {
     }, 2000);
 
     const berry_basket = document.querySelector("#berry-basket img");
-        basket_amount -= amount;
+        if (basket_amount - amount < 0) {
+            basket_amount = 0;
+        } else {
+            basket_amount -= amount;
+        };
         berry_basket.src = check_basket_status();
 }
 
@@ -251,16 +256,17 @@ function launch_cardgame(enemy) {
     startCardGame(enemy);  
 }
  // this should be used for returning from cardgame to the levels
-function cardgame_finished(result, berrie_amount) {   // result boolean true if win, false if loose.  
+function cardgame_finished(berrie_amount) {
+    console.log("berrie amount from cardgame", berrie_amount)
     cardgame.style.display = "none"; // hides the cardgame
     main.style.display = "flex"; // shows the level
     berry_message_container.style.display = "flex"; // shoes the berry messages
-    if (result) {
-        if (berrie_amount > 0) { // some cases like fighting the grandma, player dont get berries when winning
+    if (berrie_amount > -1) {
+        if (berrie_amount != 0) { // some cases like fighting the grandma, player dont get berries when winning
             add_to_the_basket(berrie_amount);
         }
     } else {
-        remove_from_the_basket(berrie_amount);
+        remove_from_the_basket(berrie_amount * -1); //make it positive
     }
 }
 
