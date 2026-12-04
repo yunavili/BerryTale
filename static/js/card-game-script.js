@@ -18,10 +18,15 @@ let enemy_name = document.getElementById("opponent_name")
 
 
 
-let win_check = true
+// let win_check = true
 
-let wins = 0
-let loses = 0
+// let wins = 0
+// let loses = 0
+
+let win_check 
+
+let wins 
+let loses 
 
 // Enemies
 
@@ -138,15 +143,26 @@ function roundResultCounting() {
     result_loses.textContent = `Loses: ${loses}`
 }
 
+//
 function startCardGame(enemy){
-    // use enemy to add the right image to the fight. The enemy is etiher "bear", "joki", "ukko" or "granny".
-    cardsRandom()
+    // Reset scores for each new enemy
+    wins = 0;
+    loses = 0;
+    win_check = true;
+
+    // show enemy
+    const opponent = enemies[enemy];
+    if(opponent){
+        enemy_name.textContent = opponent.name;
+        enemy_picture.src = opponent.image;
+    }
+
+    // Reset the cardgame display
+    resultToCards();
+    roundResultCounting();
+
+    cardsRandom();
 }
-
-
-cardsRandom()
-
-
 
 
 // these two play the game 
@@ -163,9 +179,6 @@ between_selector.addEventListener("click", (evt) => {
     cardsRandom()
     }, 2500)
 }
-    
-    
-
 })
 
 beyond_selector.addEventListener("click", (evt) => {
@@ -181,9 +194,18 @@ beyond_selector.addEventListener("click", (evt) => {
     cardsRandom()
     }, 2500)
 }
-    
-    
-
 })
 
 
+function gameResutDisplay() {
+    console.log("1. gameResutDisplay is running!");
+
+    const result = wins === 3 ? 2 : -2;
+
+    console.log("2. Result:", result);
+
+    setTimeout(() => {
+        console.log("3. Calling cardgame_finished()");
+        cardgame_finished(result);
+    }, 2500);
+}
