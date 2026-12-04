@@ -41,3 +41,7 @@ Kutsussa on mukana argumenttina vihollisen nimi.
 Kun korttipeli loppuu, se voi kutsua funktiota: cardgame_finished, joka piilottaa cardgamen ja palautaa levelinäkymän.
 Tämä funktio tarvitsee parametriksi korttipelin tuloksen, jotta game.html voi käyttää sitä mustikoiden määrän päivittämiseen.
 
+--------------YUNA NOTES---------------
+tarvitsen game.js:lla:
+fetch("/api/score", {…berries: basket_amount…}) 
+tai jotakin tallainen

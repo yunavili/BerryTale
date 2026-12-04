@@ -138,22 +138,8 @@ function roundResultCounting() {
     result_loses.textContent = `Loses: ${loses}`
 }
 
-function gameResutDisplay() {
-    if (wins > loses) {
-    result_window.style.backgroundColor = "lightgreen"
-    result_window.textContent = `YOU WIN THE GAME. + BERRIES`
-    } else if (wins < loses) {
-    result_window.style.backgroundColor = "red"
-    result_window.textContent = `YOU LOSE THE GAME. - BERRIES`
-    }
-    
-}
-
-// use enemy to add the right image to the fight. The enemy is either "bear", "joki", "ukko" or "granny".
 function startCardGame(enemy){
-    enemy = enemy.toLowerCase()
-    enemy_picture.src = enemies[enemy].image
-    enemy_name.textContent = enemies[enemy].name
+    // use enemy to add the right image to the fight. The enemy is etiher "bear", "joki", "ukko" or "granny".
     cardsRandom()
 }
 
