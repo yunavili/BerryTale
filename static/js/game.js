@@ -118,6 +118,12 @@ function addElementAction(gameObject, element) {
         }, {once: true})
     }
 
+    if (element.action == "box") {
+            gameObject.addEventListener("click", function (evt) {
+            add_to_the_basket(1.5);
+        }, {once: true})
+    }
+
     // LEVEL 4 ELEMENTS
 
     if(element.action == "ukko") { // creates dialog for ukko
