@@ -250,12 +250,18 @@ function launch_cardgame(enemy) {
     cardgame.style.display = "flex"; // shows the cardgame
     startCardGame(enemy);  
 }
-
-function cardgame_finished(result) { // this should be used for returning from cardgame to the levels
+ // this should be used for returning from cardgame to the levels
+function cardgame_finished(result, berrie_amount) {   // result boolean true if win, false if loose.  
     cardgame.style.display = "none"; // hides the cardgame
     main.style.display = "flex"; // shows the level
     berry_message_container.style.display = "flex"; // shoes the berry messages
-    add_to_the_basket(result)
+    if (result) {
+        if (berrie_amount > 0) { // some cases like fighting the grandma, player dont get berries when winning
+            add_to_the_basket(berrie_amount);
+        }
+    } else {
+        remove_from_the_basket(berrie_amount);
+    }
 }
 
 async function save_score() {
