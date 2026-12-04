@@ -204,7 +204,7 @@ function gameResutDisplay() {
 
     let result = wins === 3 ? 2 : -2; 
     const enemy = enemy_name.textContent;
-    if (enemy === "Granny" || enemy === "Ukko") { // fihting with Granny or Ukko dosen't give the player berries
+    if ((enemy === "Granny" || enemy === "Ukko") && result > 0) { // fihting with Granny or Ukko dosen't give the player berries
         result = 0;
     };
 
