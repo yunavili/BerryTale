@@ -31,10 +31,10 @@ let loses
 // Enemies
 
 const enemies = {
-    bear: {name: "Bear", image:"../image/levels/level1/bear.png"},
-    joki: {name: "Joki", image:"../image/levels/level2/level2_background.png"},
-    ukko: {name: "Ukko", image:"../image/levels/level4/ukko1.png"},
-    granny: {name: "Granny", image: "../image/levels/level5/level5_background.png"},
+    bear: {name: "Bear", image: "../image/avatars/bear.png"},
+    joki: {name: "Joki", image: "../image/avatars/joki.png"},
+    ukko: {name: "Ukko", image: "../image/avatars/ukko.png"},
+    granny: {name: "Granny", image: "../image/avatars/mummo.png"},
 };
 
 
