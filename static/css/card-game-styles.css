@@ -27,9 +27,9 @@ main p {
 
 /* Card game styles */
 
-/* the same dark brown text color as the rest of the game */
+/* the same dark brown as the container borders */
 #cardgame_container p {
-    color: rgb(115, 72, 8);
+    color: rgb(75, 44, 5);
 }
 
 #cardgame_container {
@@ -43,35 +43,45 @@ main p {
     height: 100%;
     width: 100%;
 
-    /* warm berry-forest tone behind the fight */
-    background: linear-gradient(180deg,
-        rgba(215, 183, 159, 0.9),
-        rgba(159, 81, 25, 0.3));
+    /* the card game background art */
+    background-image: url("../image/cardgame_background.png");
+    background-size: cover;
+    background-position: center;
 
     position: relative;
 }
 
 .game_description {
     background-color: rgb(215, 183, 159);
-    display:flex;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     align-items: center;
     justify-content: center;
     height: 550px;
     width: 300px;
 
     border-radius: 20px;
-    border: 6px solid rgb(159, 81, 25);
+    border: 6px solid rgb(75, 44, 5);
     box-shadow: 0 10px 25px rgba(115, 72, 8, 0.35);
 
     padding: 20px;
 }
 .game_description p {
-    width: 70%;
-    font-size: 1.3em;
+    width: 100%;
+    font-size: 1.2em;
     font-weight: bold;
+    line-height: 1.4;
+    text-align: center;
+    margin: 0;
 
     /* the same font as the story and end screens */
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+/* the key words pop out */
+.game_description b {
+    color: rgb(159, 81, 25);
 }
 
 .action_side {
@@ -108,25 +118,31 @@ box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
 }
 
 #opponent_picture {
-    background-color: rgb(159, 81, 25);
+    /* dark backing the same color as all the borders,
+       shows through the transparent PNG corners */
+    background-color: rgb(75, 44, 5);
     height: 100px;
     width: 100px;
     margin-top: 10px;
     justify-content: center;
     object-fit: cover;
 
-    border-radius: 20px;
-    border: 6px solid rgb(115, 72, 8);
-    box-shadow: 0 8px 18px rgba(115, 72, 8, 0.35);
+    border-radius: 24px;
+    border: 6px solid rgb(75, 44, 5);
+    box-shadow: 0 12px 25px rgba(115, 72, 8, 0.4);
 }
 
 
-#opponent_name {
+#cardgame_container #opponent_name {
     /* normal flow: sits between the portrait and the cards */
     font-size: 1.5rem;
     font-weight: bold;
     margin: 0;
     white-space: nowrap;
+
+    /* light beige name above the art background
+       (specificity 2 IDs - must beat the blanket "#cardgame_container p" rule) */
+    color: rgb(213, 193, 163);
 }
 
 .cards_display {
@@ -136,8 +152,11 @@ box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
 }
 
 #card_1, #card_2 {
-    /* cream card face like a real playing card */
+    /* the card art as the face, cream stays as a fallback */
     background-color: rgb(250, 242, 224);
+    background-image: url("../image/levels/common/card.png");
+    background-size: cover;
+    background-position: center;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -148,9 +167,9 @@ box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
 
     font-size: 5rem;
     font-weight: bold;
-    color: rgb(115, 72, 8);
+    color: rgb(75, 44, 5);
 
-    border: 6px solid rgb(159, 81, 25);
+    border: 6px solid rgb(75, 44, 5);
     box-shadow: 0 12px 25px rgba(115, 72, 8, 0.4);
 }
 
@@ -169,7 +188,7 @@ box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
 
 #selector_between, #selector_beyond {
     display: flex;
-    background-color: rgb(215, 183, 159);
+    background-color: beige;
     align-items: center;
     justify-content: center;
 
@@ -180,22 +199,22 @@ box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
     margin: 0px;
 
     font-weight: bold;
-    transition-duration: 0.4s;
 
-    border-radius: 20px;
-    border: 4px solid rgb(159, 81, 25);
+    border-radius: 1rem;
+    border: 3px solid #2c4a30;
+    box-shadow: 0 3px 0 #304e2b;
     color: rgb(115, 72, 8);
     cursor: pointer;
 }
 
 
+/* sharp lift and color flip, no smooth transition - like the level elements react */
 #selector_between:hover, #selector_beyond:hover {
     transform: translateY(-10px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
 
-    /* wooden press */
-    background-color: rgb(159, 81, 25);
-    color: rgb(250, 242, 224);
+    /* the same green as the dialog buttons */
+    background-color: #6a9655;
+    color: white;
 }
 
 #result_count {
@@ -210,5 +229,9 @@ box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
 
     width: 200px;
 
-    border: 4px solid rgb(159, 81, 25);
+    border: 4px solid rgb(75, 44, 5);
+
+    /* the same font as the description panel */
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: bold;
 }

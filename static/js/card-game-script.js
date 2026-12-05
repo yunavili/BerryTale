@@ -121,14 +121,16 @@ function show_result(number) {
     if (win_check === false) {
     
     cardsToResult()    
-    result_window.style.backgroundColor = "rgb(205, 90, 80)"   // darker berry red
+    result_window.style.backgroundColor = "rgb(205, 90, 80)"   // berry red
+    result_window.style.borderColor = "rgb(150, 60, 52)"       // same color, darker
     result_window.style.color = "rgb(250, 242, 224)"
     result_window.textContent = "YOU LOSE!"
     loses ++
     console.log(wins, loses)
     } else if (win_check === true) {
     cardsToResult()    
-    result_window.style.backgroundColor = "rgb(105, 160, 85)"   // darker berry green
+    result_window.style.backgroundColor = "rgb(105, 160, 85)"   // berry green
+    result_window.style.borderColor = "rgb(75, 115, 60)"        // same color, darker
     result_window.style.color = "rgb(250, 242, 224)"
     result_window.textContent = "YOU WIN!"
     wins ++
