@@ -163,10 +163,10 @@ function ukko_dialog (evt) {
     dialog2.textContent = "Fight!"
     dialog_box.append(dialog1, dialog2);
     main.append(dialog_box);
+    const answer1 = document.createElement("p")
 
     dialog1.addEventListener("click", function (evt){ // dialog button, content and action changes after first click
         if (dialog1.textContent == "Ask about missing boot") { 
-            const answer1 = document.createElement("p")
             answer1.className = "answer";
             answer1.textContent = "I drop my box with blueberries into the lake and my boot got stuck in the mud!";
             main.appendChild(answer1);
@@ -186,6 +186,8 @@ function ukko_dialog (evt) {
 
     dialog2.addEventListener("click", function (evt){
         launch_cardgame("ukko");
+        answer1.remove(); // remove all the dialog opetions and answer after fight
+        dialog1.remove();
     })
 }
 
