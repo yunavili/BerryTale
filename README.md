@@ -6,9 +6,9 @@ BerryTale on 2D-seikkailupeli, joka on toteutettu ryhmäprojektina.
 
 Pelaaja lähtee metsään poimimaan marjoja äidilleen. Tavoitteena on kerätä vähintään **10 litraa marjoja**, jotta äiti voi leipoa perhelle herkullisen marjapiirakan illaksi.
 
-Matkan aikana pelaaja tutkii erilaisia pelitasoja, kerää marjoja ja kohtaa hahmoja, kuten karhun, ukon ...
+Matkan aikana pelaaja tutkii erilaisia pelitasoja, kerää marjoja ja kohtaa hahmoja, kuten karhun ja ukon.
 
-Joissakin kohtamisissa pelaaja joutuu ratkaisemaan korttipelihaasteita. Korttipelissa pelaajan täytyy arvata, onko satunnainen numero kahden annetun numeron välissä vai niiden ulkopuolella.  
+Joissakin kohtamisissa pelaaja joutuu ratkaisemaan korttipelihaasteita. Korttipelissä pelaajan täytyy arvata, onko satunnainen numero kahden annetun numeron välissä vai niiden ulkopuolella.  
 
 Korttipelin voitto tai häviö vaikuttaa kerättyjen marjojen määrään.
 
@@ -62,9 +62,11 @@ Pelaaja tutustuu pelin alkutarinaan ja tavoitteeseen ennen varsinaisen pelin alo
 
 ### 3. Pelitasot ja marjojen kerääminen
 
-Peli sisältää viisi tasoa, joissa pelaaja kerää marjoja metsän eri alueilla, kuten joen rannalla, ukon mökin, tai mummon luona... Jokaisella aluella pelaaja voi kohdata erilaisia haasteita.
+Peli sisältää viisi tasoa, joissa pelaaja kerää marjoja metsän eri alueilla, kuten joen rannalla tai ukon mökin luona. Jokaisella aluella pelaaja voi kohdata erilaisia haasteita.
 
-Palaaja saa 2 litraa marjoja jokaisesta poimintakerrasta ilman haastetta. Jos pelaaja voittaa haasteen, hän saa 2 litraa lisää. Jos hän häviää, hän mennettää 2 litraa. 
+Palaaja saa lähes aina 2 litraa marjoja jokaisesta poimintakerrasta, jos siihen ei ole sisällytetty korttipelihaastetta. Haaste tulee pelaajalle yllätyksenä, valintana tai pakollisena toimintona edetäkseen pelissä.
+
+Jos haaste on sisällytety marjojenpoimintaan, pelaaja joko saa 2 litraa marjoja voittaessaan haasteen tai menettää saman määrän hävitessään. Jos taas haaste tapahtuu jossain muussa kontekstissa, pelaaja menettää hävitessään 2 litraa marjoistaan, mutta voittaessaan saa vain säilyttää omat marjansa.
 
 ### 4. Korttipelihaasteet
 
@@ -82,7 +84,7 @@ Pelin päätyttyä pelaaja saada ilmoituksen siitä, onnistuiko hän keräämä�
 
 Tulostaulukossa näytetään viisi parasta tulosta kerättyjen marjojen määrän perusteella. Pelaaja näkee myös oman tuloksensa ja sijoituksensa. Tulokset tallennetaan JSON-tiedostoon Flaskin avulla.
 
-Jos tulostaulukko avataan suoraan aloitusnäkymästä, pelaajan edellistä henkilökohtaista tulosta ei näytetään. 
+Jos tulostaulukko avataan suoraan aloitusnäkymästä, pelaajan edellistä henkilökohtaista tulosta ei näytetä. 
 
 ### 7. Flaskin ja JavaScriptin välinen tiedonsiirto
 
