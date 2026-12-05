@@ -26,10 +26,10 @@ Pelin lopussa pelaaja näkee lopputuloksensa tulostaulukossa.
 
 ### Tiimin jäsenet ###
 
-Yuliia
-Nhu
-Topias
-Artem
+- Yuliia
+- Nhu
+- Topias
+- Artem
 
 ### Työnjako ###
 
@@ -52,21 +52,21 @@ Kehitystyön aikana keskustelemme yhdessä ongelmista, etsimme niihin ratkaisuja
 
 ## Tärkeimmät ominaisuudet ja toiminnallisuus ##
 
-1. Pelaajan nimen tallentaminen
+### 1. Pelaajan nimen tallentaminen
 
 Pelaajan pitää syöttää nimensä aloitusnäkymässä. Nimi lähetetään Flask-palvelimelle ja sitä käytetään pelin aikana.
 
-2. Tarinanäkymä
+### 2. Tarinanäkymä
 
 Pelaaja tutustuu pelin alkutarinaan ja tavoitteeseen ennen varsinaisen pelin aloittamista.
 
-3. Pelitasot ja marjojen kerääminen
+### 3. Pelitasot ja marjojen kerääminen
 
 Peli sisältää viisi tasoa, joissa pelaaja kerää marjoja metsän eri alueilla, kuten joen rannalla, ukon mökin, tai mummon luona... Jokaisella aluella pelaaja voi kohdata erilaisia haasteita.
 
 Palaaja saa 2 litraa marjoja jokaisesta poimintakerrasta ilman haastetta. Jos pelaaja voittaa haasteen, hän saa 2 litraa lisää. Jos hän häviää, hän mennettää 2 litraa. 
 
-4. Korttipelihaasteet
+### 4. Korttipelihaasteet
 
 Pelaaja kohtaa pelin aikana hahmoja, joiden kanssa hän voi joutua pelaamaan korttipeliä.
 
@@ -74,17 +74,17 @@ Korttipelissä näytetään kaksi satunnaista numeroa. Pelaajan tehtävänä on 
 
 Korttipeli päättyy, kun pelaaja saa kolme voittoa tai kolme häviötä.
 
-5. Loppunäkymä
+### 5. Loppunäkymä
 
 Pelin päätyttyä pelaaja saada ilmoituksen siitä, onnistuiko hän keräämään riittävästi marjoja. 
 
-6. Tulostaulukko
+### 6. Tulostaulukko
 
 Tulostaulukossa näytetään viisi parasta tulosta kerättyjen marjojen määrän perusteella. Pelaaja näkee myös oman tuloksensa ja sijoituksensa. Tulokset tallennetaan JSON-tiedostoon Flaskin avulla.
 
 Jos tulostaulukko avataan suoraan aloitusnäkymästä, pelaajan edellistä henkilökohtaista tulosta ei näytetään. 
 
-7. Flaskin ja JavaScriptin välinen tiedonsiirto
+### 7. Flaskin ja JavaScriptin välinen tiedonsiirto
 
 Pelin käyttöliittymä on toteutettu HTML:n, CSS:n, JavaScriptin avulla. Flask toimii taustapalvelimena.
 
@@ -101,21 +101,29 @@ JavaScript lähettää ja hakee tietoja Flaskin API-rajapintojen kautta käyttä
 
 Kloonaa projekti Githubista:
 
+```bash
 git clone https://github.com/yunavili/BerryTale.git
 cd BerryTale
+```
 
 Luo virtuaaliympäristö ja aktivoi se:
 
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
 
 Asenna Flask:
 
+```bash
 pip install Flask
+```
 
 Käynnistä palvelin:
 
+```bash
 python app.py
+```
 
 Avaa peli selaimessa:
 
@@ -123,6 +131,7 @@ http://127.0.0.1:3000
 
 ## Projektin rakenne ##
 
+```text
 BerryTale/
 ├── app.py
 ├── data/
@@ -156,3 +165,4 @@ BerryTale/
 ├── .githooks
 ├── requirements.txt
 ├── README.md
+```
