@@ -143,7 +143,9 @@ function addElementAction(gameObject, element) {
 
         fightButton.addEventListener("click", function (evt) {
             launch_cardgame("granny");
-            arrow.style.display = "block"; // show arrow again after fight            
+            arrow.style.display = "block"; // show arrow again after fight
+            gameObject.removeChild(fightButton);
+            document.querySelector("#granny-dialog").innerHTML = "<p>Whatever...</p>";
         })
     }
     
