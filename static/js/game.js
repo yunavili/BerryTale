@@ -3,10 +3,13 @@
 // these will be used to switch between the level and the cardgame. (hiding one, and showing other through css display)
 const main = document.querySelector("main"); // level section
 const cardgame = document.querySelector("#cardgame_container"); // cardgame section
+
+// this is used for showing messages after getting or losing berries
 const berry_message_container = document.querySelector("#berry_message_container");
+
 let currentLevel = 1;
-let basket_amount = 0;
-let has_boot = false;
+let basket_amount = 0; // how much berries player has
+let has_boot = false; // level 3 boot
 
 
 // loads the new level, without need of changing the html file. Reads the new level elements from levels.js
@@ -31,6 +34,7 @@ function loadlevel(levelNumber) {
     };
 };
 
+// creates the actual content of elements based on the levels.js
 function createElementContent(gameObject, element) {
     
     if (element.image) {
@@ -54,6 +58,7 @@ function createElementContent(gameObject, element) {
     }
 }
 
+// creates the actions for the elements
 function addElementAction(gameObject, element) {
 
     // COMMON ELEMENTS
@@ -73,7 +78,7 @@ function addElementAction(gameObject, element) {
                     currentLevel += 1;
                     loadlevel(currentLevel);
                 } else {
-                    finish_the_game();
+                    finish_the_game(); // last arrow on level 5
                 }
             }, {once: true})
     }
@@ -173,7 +178,7 @@ function ukko_dialog (evt) {
             if (has_boot) { // if player picked boot from previos level
                 dialog1.textContent = "Give the boot back";
             } else {
-                dialog1.remove();
+                dialog1.remove(); // no futher dialog without boot
             }
         } else if (dialog1.textContent == "Give the boot back") {
             const answer1 = document.querySelector(".answer");
@@ -184,7 +189,7 @@ function ukko_dialog (evt) {
             }
     })
 
-    dialog2.addEventListener("click", function (evt){
+    dialog2.addEventListener("click", function (evt){ // fight
         launch_cardgame("ukko");
         answer1.remove(); // remove all the dialog opetions and answer after fight
         dialog1.remove();
@@ -231,20 +236,22 @@ function remove_from_the_basket (amount) {
     const textbox = document.createElement("div");
     textbox.id = "berries-textbox"
     const text = document.createElement("p");
-    text.innerText = `You lost ${amount}l of berries`
+
+    const berry_basket = document.querySelector("#berry-basket img");
+        if (basket_amount - amount < 0) {
+            basket_amount = 0;
+            text.innerText = `You have now 0 berries`
+        } else {
+            basket_amount -= amount;
+            text.innerText = `You lost ${amount}l of berries`
+        };
+
     textbox.appendChild(text);
     berry_message_container.appendChild(textbox);
     setTimeout(() => {  
         berry_message_container.removeChild(textbox);   
     }, 2000);
-
-    const berry_basket = document.querySelector("#berry-basket img");
-        if (basket_amount - amount < 0) {
-            basket_amount = 0;
-        } else {
-            basket_amount -= amount;
-        };
-        berry_basket.src = check_basket_status();
+    berry_basket.src = check_basket_status();
 }
 
 function launch_cardgame(enemy) {
