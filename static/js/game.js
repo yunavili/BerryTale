@@ -3,6 +3,7 @@
 // these will be used to switch between the level and the cardgame. (hiding one, and showing other through css display)
 const main = document.querySelector("main"); // level section
 const cardgame = document.querySelector("#cardgame_container"); // cardgame section
+const berry_message_container = document.querySelector("#berry_message_container");
 let currentLevel = 1;
 let basket_amount = 0;
 let has_boot = false;
@@ -35,7 +36,7 @@ function createElementContent(gameObject, element) {
     if (element.image) {
         const art = document.createElement("img");
         art.src = element.image;
-        art.alt = element.art;
+        art.alt = element.alt;
 
         if (gameObject.id == "berry-basket") { // keep the right artwork on berry-basket when changing level
             art.src = check_basket_status();
@@ -61,7 +62,7 @@ function addElementAction(gameObject, element) {
         gameObject.addEventListener("click", function (evt) {
             const img = gameObject.querySelector("img");
             img.src = element.emptyImage;
-            add_to_the_basket(1);
+            add_to_the_basket(2);
         }, {once: true});
     }
 
@@ -72,7 +73,7 @@ function addElementAction(gameObject, element) {
                     currentLevel += 1;
                     loadlevel(currentLevel);
                 } else {
-                    console.log("testi");
+                    finish_the_game();
                 }
             }, {once: true})
     }
@@ -92,9 +93,7 @@ function addElementAction(gameObject, element) {
 
             bear.addEventListener("animationend", function () {  // makes the game finish the animation before cardgame
                 launch_cardgame("bear");
-            });
-
-            add_to_the_basket(1);
+            }, {once: true});
         
         }, { once: true });
     } 
@@ -119,6 +118,12 @@ function addElementAction(gameObject, element) {
         }, {once: true})
     }
 
+    if (element.action == "box") {
+            gameObject.addEventListener("click", function (evt) {
+            add_to_the_basket(1.5);
+        }, {once: true})
+    }
+
     // LEVEL 4 ELEMENTS
 
     if(element.action == "ukko") { // creates dialog for ukko
@@ -138,7 +143,7 @@ function addElementAction(gameObject, element) {
 
         fightButton.addEventListener("click", function (evt) {
             launch_cardgame("granny");
-            arrow.style.display = "block"; // show arrow again after fight
+            arrow.style.display = "block"; // show arrow again after fight            
         })
     }
     
@@ -184,6 +189,7 @@ function ukko_dialog (evt) {
 
 function check_basket_status () {
 
+    console.log("basket amount:", basket_amount);
     if (basket_amount == 0) {
         return "/static/image/levels/common/basket_empty.png";  
     } else if (basket_amount > 0 && basket_amount < 4) {
@@ -197,28 +203,76 @@ function check_basket_status () {
     }
 }
 
-function add_to_the_basket () {
+function add_to_the_basket (amount) {
+
+    // creates info about getting berries
+    const textbox = document.createElement("div");
+    textbox.id = "berries-textbox"
+    const text = document.createElement("p");
+    text.innerText = `You got ${amount}l of berries`
+    textbox.appendChild(text);
+    berry_message_container.appendChild(textbox);
+    setTimeout(() => {  
+        berry_message_container.removeChild(textbox);   
+    }, 2000);
+
+    basket_amount += amount;
+
+    // updates the basket art
     const berry_basket = document.querySelector("#berry-basket img");
-        basket_amount += 2;
         berry_basket.src = check_basket_status();
 };
 
 function remove_from_the_basket (amount) { 
+    const textbox = document.createElement("div");
+    textbox.id = "berries-textbox"
+    const text = document.createElement("p");
+    text.innerText = `You lost ${amount}l of berries`
+    textbox.appendChild(text);
+    berry_message_container.appendChild(textbox);
+    setTimeout(() => {  
+        berry_message_container.removeChild(textbox);   
+    }, 2000);
+
     const berry_basket = document.querySelector("#berry-basket img");
-        basket_amount -= amount;
+        if (basket_amount - amount < 0) {
+            basket_amount = 0;
+        } else {
+            basket_amount -= amount;
+        };
         berry_basket.src = check_basket_status();
 }
 
 function launch_cardgame(enemy) {
     main.style.display = "none"; // hides the level
+    berry_message_container.style.display = "none"; // hides the berry messages
     cardgame.style.display = "flex"; // shows the cardgame
     startCardGame(enemy);  
 }
-
-function cardgame_finished(result) { // this should be used for returning from cardgame to the levels
+ // this should be used for returning from cardgame to the levels
+function cardgame_finished(berrie_amount) {
+    console.log("berrie amount from cardgame", berrie_amount)
     cardgame.style.display = "none"; // hides the cardgame
     main.style.display = "flex"; // shows the level
-    console.log("Cardgame result:", result) // for testing, later will add or remove blueberries based on result
+    berry_message_container.style.display = "flex"; // shoes the berry messages
+    if (berrie_amount > -1) {
+        if (berrie_amount != 0) { // some cases like fighting the grandma, player dont get berries when winning
+            add_to_the_basket(berrie_amount);
+        }
+    } else {
+        remove_from_the_basket(berrie_amount * -1); //make it positive
+    }
+}
+
+async function finish_the_game() {
+    const response = await fetch("/api/score", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ berries: basket_amount })
+    });
+    const data = await response.json();
+
+    window.location.href = data.redirect;
 }
 
 

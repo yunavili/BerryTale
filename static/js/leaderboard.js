@@ -10,7 +10,7 @@ const medals = [
   "../image/bronze-medal.png"
 ];
 
-//Leaderboard show top 5 players
+//Create leaderboard showing top 5 players
 function showLeaderboard(players) {
   leaderboardBody.innerHTML = "";
 
@@ -55,7 +55,7 @@ function showPlayerResult (result) {
 //Load leaderboard when opening the page
 async function loadLeaderboard() {
   try {
-    // TODO: API URL matches the Flask route?
+    // fetch top 5 players from the Flask API
     const response = await fetch("/api/leaderboard");
     
     if(!response.ok) {
@@ -63,21 +63,17 @@ async function loadLeaderboard() {
     }
     const players = await response.json();
 
-    //sort player list by berries
-    players.sort((a,b) => b.berries - a.berries)
-
     showLeaderboard(players);
-    
   } catch (error) {
     console.log (error);
     showLeaderboard([]);
   }
 }
 
-//Load leaderboard when after the player finished the game
+//Load this information when after the player finished the game
 async function loadPlayerResult() {
   try {
-    // TODO: API URL matches the Flask route?
+    // fetch data of the player from the Flask API
     const response = await fetch("/api/player-result");
     
     if(!response.ok) {
@@ -85,10 +81,10 @@ async function loadPlayerResult() {
     }
     const result = await response.json();
 
+    //Flask returns JSON null if no player result exists, showPlayerResult is hidden
     if(result){
       showPlayerResult(result);
     }
-    
   } catch (error) {
     console.log (error);
   }

@@ -18,18 +18,23 @@ let enemy_name = document.getElementById("opponent_name")
 
 
 
-let win_check = true
+// let win_check = true
 
-let wins = 0
-let loses = 0
+// let wins = 0
+// let loses = 0
+
+let win_check 
+
+let wins 
+let loses 
 
 // Enemies
 
 const enemies = {
-    bear: {name: "Bear", image:"../image/levels/level1/bear.png"},
-    joki: {name: "Joki", image:"../image/levels/level2/level2_background.png"},
-    ukko: {name: "Ukko", image:"../image/levels/level5/ukko1.png"},
-    granny: {name: "Granny", image: "../image/levels/level5/level5_background.png"},
+    bear: {name: "Bear", image: "../image/avatars/bear.png"},
+    joki: {name: "Joki", image: "../image/avatars/joki.png"},
+    ukko: {name: "Ukko", image: "../image/avatars/ukko.png"},
+    granny: {name: "Granny", image: "../image/avatars/mummo.png"},
 };
 
 
@@ -116,14 +121,16 @@ function show_result(number) {
     if (win_check === false) {
     
     cardsToResult()    
-    result_window.style.backgroundColor = "red"
-    result_window.textContent = `${number}.YOU LOSE`
+    result_window.style.backgroundColor = "rgb(205, 90, 80)"   // darker berry red
+    result_window.style.color = "rgb(250, 242, 224)"
+    result_window.textContent = "YOU LOSE!"
     loses ++
     console.log(wins, loses)
     } else if (win_check === true) {
     cardsToResult()    
-    result_window.style.backgroundColor = "lightgreen"
-    result_window.textContent = `${number}.YOU WIN`
+    result_window.style.backgroundColor = "rgb(105, 160, 85)"   // darker berry green
+    result_window.style.color = "rgb(250, 242, 224)"
+    result_window.textContent = "YOU WIN!"
     wins ++
     console.log(wins, loses)
     
@@ -138,15 +145,26 @@ function roundResultCounting() {
     result_loses.textContent = `Loses: ${loses}`
 }
 
+//
 function startCardGame(enemy){
-    // use enemy to add the right image to the fight. The enemy is etiher "bear", "joki", "ukko" or "granny".
-    cardsRandom()
+    // Reset scores for each new enemy
+    wins = 0;
+    loses = 0;
+    win_check = true;
+
+    // show enemy
+    const opponent = enemies[enemy];
+    if(opponent){
+        enemy_name.textContent = opponent.name;
+        enemy_picture.src = opponent.image;
+    }
+
+    // Reset the cardgame display
+    resultToCards();
+    roundResultCounting();
+
+    cardsRandom();
 }
-
-
-cardsRandom()
-
-
 
 
 // these two play the game 
@@ -163,9 +181,6 @@ between_selector.addEventListener("click", (evt) => {
     cardsRandom()
     }, 2500)
 }
-    
-    
-
 })
 
 beyond_selector.addEventListener("click", (evt) => {
@@ -181,9 +196,22 @@ beyond_selector.addEventListener("click", (evt) => {
     cardsRandom()
     }, 2500)
 }
-    
-    
-
 })
 
 
+function gameResutDisplay() {
+    console.log("1. gameResutDisplay is running!");
+
+    let result = wins === 3 ? 2 : -2; 
+    const enemy = enemy_name.textContent;
+    if ((enemy === "Granny" || enemy === "Ukko") && result > 0) { // fihting with Granny or Ukko dosen't give the player berries
+        result = 0;
+    };
+
+    console.log("2. Result:", result);
+
+    setTimeout(() => {
+        console.log("3. Calling cardgame_finished()");
+        cardgame_finished(result);
+    }, 2500);
+}

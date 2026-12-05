@@ -1,9 +1,11 @@
 import json
 import os
 
-from flask import Flask, Response, redirect, request, send_from_directory
+from flask import Flask, Response, redirect, request, send_from_directory, session
 
 app = Flask(__name__, static_folder=None)
+
+app.secret_key = "berrytale"
 
 data_file = "data/scores.json"
 
@@ -12,23 +14,24 @@ data_file = "data/scores.json"
 def home():
     return redirect('/static/html/start.html')
 
-current_player = None
-
 @app.route('/static/<path:filename>')
 def run_file(filename):
     return send_from_directory('static', filename)
 
 #name
-@app.route('/URL')
-def set_player_name():
-    global current_player
-    name = request.args.get("player-name", "").strip()
-
-    if name == '':
-        return {'message': 'invalid player-name'}
+@app.route('/api/player-name', methods=["GET", "POST"])
+def api_player_name():
     
-    current_player = name
-    return redirect('/static/html/story.html')
+    if request.method == "POST":
+        name = request.form.get("player-name", "").strip()
+
+        if name == '':
+            return {'message': 'invalid player-name'}
+    
+        session['player'] = name
+        return redirect('/static/html/story.html')
+
+    return {"name": session.get('player')}
 
 #score storage
 def read_scores():
@@ -41,6 +44,9 @@ def read_scores():
 def save_score(name, berries):
     scores = read_scores()
     scores.append({"name": name, "berries": berries})
+    # create the data folder if it does not exist yet
+    # (the server must work from a clean clone, e.g. on Render)
+    os.makedirs("data", exist_ok=True)
     with open(data_file, 'w', encoding="utf-8") as file:
         json.dump(scores, file, indent=4)
 
@@ -54,10 +60,6 @@ def get_sorted_scores():
 
 #api-endpoints
 
-@app.route('/api/player-name')
-def api_player_name():
-    return {"name": current_player}
-
 @app.route('/api/leaderboard')
 def api_leaderboard():
     top5 = get_sorted_scores()[:5]
@@ -69,15 +71,15 @@ def api_player_result():
     rank = 0
     for row in scores:
         rank += 1
-        if row['name'] == current_player:
-            return {"name": current_player, "rank": rank, "berries": row['berries']}
+        if row['name'] == session.get("player"):
+            return {"name": session.get("player"), "rank": rank, "berries": row['berries']}
     return Response(response=json.dumps(None), mimetype="application/json")
 
 @app.route('/api/game-result')
 def api_game_result():
     scores = get_sorted_scores()
     for row in scores:
-        if row["name"] == current_player:
+        if row["name"] == session.get("player"):
             return row
     return Response(response=json.dumps(None), mimetype="application/json")
 
@@ -86,7 +88,11 @@ def api_score():
     data = request.get_json(silent=True)
     if data is None:
         return{"message": "Invalid JSON", "status": 400}
-    return {"message": "Got it", "status":200}  
+
+    berries = data.get("berries")
+    save_score(session.get("player"), berries)
+    
+    return {'message': 'score saved', "redirect":"/static/html/endscreen.html"}
 
 if __name__ == '__main__':
     app.run(use_reloader=True, host='127.0.0.1', port=3000)
