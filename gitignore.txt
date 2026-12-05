@@ -1,6 +1,0 @@
-_pycache__/
-*.pyc
-.venv/
-.env
-testing/
-.DS_Store

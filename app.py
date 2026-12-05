@@ -29,6 +29,7 @@ def api_player_name():
             return {'message': 'invalid player-name'}
     
         session['player'] = name
+        session['current_game_berries'] = 0
         return redirect('/static/html/story.html')
 
     return {"name": session.get('player')}
@@ -67,21 +68,22 @@ def api_leaderboard():
 
 @app.route('/api/player-result')
 def api_player_result():
+
     scores = get_sorted_scores()
     rank = 0
-    for row in scores:
+    for row in scores:  
         rank += 1
-        if row['name'] == session.get("player"):
-            return {"name": session.get("player"), "rank": rank, "berries": row['berries']}
+        if row['name'] == session.get("player") and row['berries'] == session.get("current_game_berries"):
+            return {"name": session.get("player"), "rank": rank, "berries": session.get("current_game_berries", 0)}
     return Response(response=json.dumps(None), mimetype="application/json")
 
 @app.route('/api/game-result')
 def api_game_result():
-    scores = get_sorted_scores()
-    for row in scores:
-        if row["name"] == session.get("player"):
-            return row
-    return Response(response=json.dumps(None), mimetype="application/json")
+
+    return {
+        "name": session.get("player"),
+        "berries": session.get("current_game_berries", 0)
+    }
 
 @app.route('/api/score', methods=['POST'])
 def api_score():
@@ -91,6 +93,7 @@ def api_score():
 
     berries = data.get("berries")
     save_score(session.get("player"), berries)
+    session['current_game_berries'] = berries
     
     return {'message': 'score saved', "redirect":"/static/html/endscreen.html"}
 
