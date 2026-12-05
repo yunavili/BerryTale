@@ -91,4 +91,7 @@ async function loadPlayerResult() {
 }
 
 loadLeaderboard();
-loadPlayerResult();
+
+if (window.location.search === "?showResult") {
+  loadPlayerResult();
+}
