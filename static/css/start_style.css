@@ -74,12 +74,16 @@
 /* Player name dialog */
 #name-input {
     width: 50%;
+    position: absolute;
+    margin: auto;
+    inset: 14rem 2rem 2rem 2rem;        /*define the area of ​​the dialog-window in relation to the edges of the main-window.*/
     padding: 2rem;
     background-color: #fff8e6;
     color: #316131;
     border: 3px solid #396f39;
     border-radius: 1.5rem;
     text-align: center;
+    z-index: 2;                         
 }
 #name-input h2 {
     font-size: 1.8rem;
@@ -115,6 +119,12 @@
     background-color: #8286ca;
     transform: translateY(-2px);
 }
-#name-input::backdrop {             /* make background darker */
+
+/* Darken start-screen when the dialog opens */
+.dark-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
     background-color: rgba(20, 45, 20, 0.55);
+    z-index: 1;
 }
