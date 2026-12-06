@@ -5,6 +5,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
+    /* the same font as the other screens */
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
 #start-screen h1 {
@@ -12,6 +15,9 @@
     font-size: 5rem;
     margin-bottom: 1rem;
     text-shadow: 3px 4px 0 #bad29a;
+
+    /* keep the original serif look of the title */
+    font-family: 'Times New Roman', Times, serif;
 }
 
 #start-screen nav {
@@ -35,6 +41,7 @@
     padding: 1rem;
     font-size: 1.4rem;
     font-weight: bold;
+    font-family: inherit;   /* buttons do not inherit fonts by default - force it */
     cursor: pointer;
 }
 #start-btn:hover {

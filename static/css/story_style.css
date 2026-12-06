@@ -45,14 +45,17 @@
     margin-left: 4rem;
 }
 #next-arrow {
-    margin: 0 1rem 1rem 1rem;
-    align-self: flex-end;
+    /* the exact same spot as the arrow in the levels: 84% / 84% of the area */
+    position: absolute;
+    left: 84%;
+    top: 84%;
 }
 #next-arrow img {
-    width: 8.5rem;
+    width: 150px;      /* the same size as the arrow in the levels */
     height: auto;
     object-fit: contain;
 }
 #next-arrow:hover img {
     content: url(../image/arrow_hover.png);
+    transform: scale(1.1, 1.1);   /* the same reaction as the game elements */
 }

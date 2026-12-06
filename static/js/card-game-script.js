@@ -124,7 +124,7 @@ function show_result(number) {
     result_window.style.backgroundColor = "rgb(205, 90, 80)"   // berry red
     result_window.style.borderColor = "rgb(150, 60, 52)"       // same color, darker
     result_window.style.color = "rgb(250, 242, 224)"
-    result_window.textContent = "YOU LOSE!"
+    result_window.textContent = `${number} — YOU LOSE!`
     loses ++
     console.log(wins, loses)
     } else if (win_check === true) {
@@ -132,7 +132,7 @@ function show_result(number) {
     result_window.style.backgroundColor = "rgb(105, 160, 85)"   // berry green
     result_window.style.borderColor = "rgb(75, 115, 60)"        // same color, darker
     result_window.style.color = "rgb(250, 242, 224)"
-    result_window.textContent = "YOU WIN!"
+    result_window.textContent = `${number} — YOU WIN!`
     wins ++
     console.log(wins, loses)
     
