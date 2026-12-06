@@ -26,7 +26,7 @@ def api_player_name():
         name = request.form.get("player-name", "").strip()
 
         if name == '':
-            return {'message': 'invalid player-name'}
+            return {'message': 'invalid player-name'}, 400
     
         session['player'] = name
         session['current_game_berries'] = 0
@@ -36,11 +36,11 @@ def api_player_name():
 
 #score storage
 def read_scores():
-    if not os.path.exists(data_file):
+    try:
+        with open(data_file, 'r', encoding='utf-8') as file:
+            return json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
         return []
-
-    with open(data_file, 'r', encoding='utf-8') as file:
-        return json.load(file)
 
 def save_score(name, berries):
     scores = read_scores()
@@ -89,13 +89,33 @@ def api_game_result():
 def api_score():
     data = request.get_json(silent=True)
     if data is None:
-        return{"message": "Invalid JSON", "status": 400}
+        return{"message": "Invalid JSON"}, 400
+
+    if session.get('player') is None:
+        return {'message': 'No player name'}, 400
 
     berries = data.get("berries")
+    if berries is None:
+        return {'message': 'Missing berries'}, 400
+
+    try:
+         berries = float(berries)
+    except (TypeError, ValueError):
+        return {'message': 'Invalid berries'}, 400
+    
+    if berries < 0:
+        return {'message': 'Berries cannot be negative'}, 400
+
     save_score(session.get("player"), berries)
     session['current_game_berries'] = berries
     
     return {'message': 'score saved', "redirect":"/static/html/endscreen.html"}
+
+
+@app.errorhandler(404)
+def page_not_found(e):
+    return{'message': 'not found'}, 404
+
 
 if __name__ == '__main__':
     app.run(use_reloader=True, host='127.0.0.1', port=3000)
