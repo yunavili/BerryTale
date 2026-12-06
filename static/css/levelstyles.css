@@ -67,6 +67,16 @@ img:hover {
     font-weight: bold;
 }
 
+#inventory-boot { /* boot when its already collected */
+    top: 3.85%;
+    left: 15%;
+    z-index: 2;
+}
+
+#inventory-boot img {
+    width: 80px;
+}
+
 /* Level 1 */
 
 #normal-bush1 {

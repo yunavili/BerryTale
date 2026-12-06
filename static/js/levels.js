@@ -18,6 +18,11 @@ const commonElements = [
         image: "/static/image/levels/common/basket_empty.png",
         alt: "berry-basket"
     },
+    {
+        id: "inventory-boot", // showing if player has boot in the inventor
+        image: "/static/image/levels/level3/boot.png",
+        alt: "boot in inventory",
+    }
 ];
 
 // level specific elements

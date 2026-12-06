@@ -38,6 +38,11 @@ function loadlevel(levelNumber) {
 function createElementContent(gameObject, element) {
     
     if (element.image) {
+
+        if (gameObject.id == "inventory-boot" && has_boot == false) { // dosen't create boot if player don't have it
+            return;
+        }
+
         const art = document.createElement("img");
         art.src = element.image;
         art.alt = element.alt;
@@ -185,6 +190,8 @@ function ukko_dialog (evt) {
             const ukko_image = document.querySelector("#ukko img");
             ukko_image.src = "/static/image/levels/level4/ukko2.png";
             answer1.textContent = "Thanks";
+            document.querySelector("#inventory-boot").remove(); // remove the boot from inventory
+            has_boot = false;
             dialog1.remove();
             }
     })
