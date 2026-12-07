@@ -168,3 +168,7 @@ BerryTale/
 ├── requirements.txt
 ├── README.md
 ```
+
+## Kestävän kehityksen tavoitteet ##
+
+Peli ottaa huomioon YK:n kestävän kehityksen tavoitteet käsittelemällä jokaisenoikeuksia, joka on askel eriarvoisuuden vähentämistä kohti.
