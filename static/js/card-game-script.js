@@ -79,6 +79,7 @@ function getCardsValue() {
         max: Math.max(val1, val2)
     };
 }
+
 // creates a number 
 function getWinValue() {
     return Math.floor(Math.random() * 25) + 1;
@@ -102,7 +103,7 @@ function playBeyond() {
     show_result(win_value)
 }
 
-// hides game display to and makes result display visible
+// hides game display and makes result display visible
 function cardsToResult() {
     action_display.style = "visibility: hidden"
     result_window.style = "visibility: visible"
@@ -114,7 +115,6 @@ function resultToCards() {
     result_window.style = "visibility: hidden"
     action_display.style = "visibility: visible"
 }
-
 
 // determines whether player wins or lose, shows it on the result display and counts results
 function show_result(number) {
@@ -147,21 +147,21 @@ function roundResultCounting() {
     result_loses.textContent = `Loses: ${loses}`
 }
 
-//
+// reset scores for each new enemy
 function startCardGame(enemy){
-    // Reset scores for each new enemy
+    
     wins = 0;
     loses = 0;
     win_check = true;
 
-    // show enemy
+    // show the enemy
     const opponent = enemies[enemy];
     if(opponent){
         enemy_name.textContent = opponent.name;
         enemy_picture.src = opponent.image;
     }
 
-    // Reset the cardgame display
+    // reset the cardgame display
     resultToCards();
     roundResultCounting();
 
@@ -175,7 +175,7 @@ between_selector.addEventListener("click", (evt) => {
     playBetween()
     roundResultCounting()
     if(wins === 3 || loses === 3) {
-    gameResutDisplay()
+    gameResultDisplay()
 } else {
     setTimeout(function () {
     resultToCards()
@@ -190,7 +190,7 @@ beyond_selector.addEventListener("click", (evt) => {
     playBeyond()
     roundResultCounting()
     if(wins === 3 || loses === 3) {
-    gameResutDisplay()
+    gameResultDisplay()
 } else {
     setTimeout(function () {
     resultToCards()
@@ -200,13 +200,12 @@ beyond_selector.addEventListener("click", (evt) => {
 }
 })
 
-
-function gameResutDisplay() {
+function gameResultDisplay() {
     console.log("1. gameResutDisplay is running!");
 
     let result = wins === 3 ? 2 : -2; 
     const enemy = enemy_name.textContent;
-    if ((enemy === "Granny" || enemy === "Ukko") && result > 0) { // fihting with Granny or Ukko dosen't give the player berries
+    if ((enemy === "Granny" || enemy === "Ukko") && result > 0) { // fighting the Granny or Ukko dosen't give the player berries
         result = 0;
     };
 
