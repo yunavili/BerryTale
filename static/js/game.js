@@ -212,7 +212,7 @@ function ukko_dialog (evt) {
     })
 }
 
-// function for checking berry amount. Returns the basket artwork based on that amount.
+// function for checking berry amount. Returns the basket artwork based on that amount
 function check_basket_status () {
 
     console.log("basket amount:", basket_amount);
@@ -302,15 +302,25 @@ function cardgame_finished(berrie_amount) {
 
 // last arrow uses this to finish the game and jumping to the endscreen through backend
 async function finish_the_game() {
-    const response = await fetch("/api/score", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({ berries: basket_amount })
-    });
-    const data = await response.json();
 
-    window.location.href = data.redirect;
-}
+    try {
+        const response = await fetch("/api/score", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ berries: basket_amount })
+        });
+
+        if (!response.ok) {
+            throw new Error("HTTP error! status: " + response.status);
+        }
+        
+        const data = await response.json();
+        window.location.href = data.redirect;
+
+    } catch (error) {
+        console.error("Error fetching data", error)
+    }
+}   
 
 
 loadlevel(currentLevel);
