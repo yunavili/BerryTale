@@ -77,7 +77,7 @@ function addElementAction(gameObject, element) {
     }
 
 
-    if (element.action == "arrow") {
+    if (element.action == "arrow") { // change the level when clicking arrow
             gameObject.addEventListener("click", function (evt) {
                 if (currentLevel < 5) {
                     currentLevel += 1;
@@ -92,7 +92,9 @@ function addElementAction(gameObject, element) {
 
     if (element.action == "bear") {
         gameObject.addEventListener("click", function (evt) {
-            const img = gameObject.querySelector("img");
+
+            // making bush empty
+            const img = gameObject.querySelector("img"); 
             img.src = element.emptyImage;
 
             // creating bear
@@ -110,7 +112,7 @@ function addElementAction(gameObject, element) {
 
     // LEVEL 2 ELEMENTS
 
-    if (element.action == "joki") {
+    if (element.action == "joki") { // fight with joki, when clicking bushes over it
         gameObject.addEventListener("click", function (evt) {
             const img = gameObject.querySelector("img");
             img.src = element.emptyImage;
@@ -121,14 +123,14 @@ function addElementAction(gameObject, element) {
 
     // LEVEL 3 ELEMENTS
 
-    if (element.action == "boot") { // creates animation for the boot
+    if (element.action == "boot") { // creates animation for the boot and saves it to the memory
         gameObject.addEventListener("click", function (evt) {
             gameObject.style.animation = "collect 0.5s forwards";
             has_boot = true;
         }, {once: true})
     }
 
-    if (element.action == "box") {
+    if (element.action == "box") { // player get berries from the box
             gameObject.addEventListener("click", function (evt) {
             add_to_the_basket(1.5);
         }, {once: true})
@@ -142,15 +144,18 @@ function addElementAction(gameObject, element) {
 
     // LEVEL 5 ELEMENTS
 
-    if(element.action == "granny") {
+    if(element.action == "granny") { // dialog with granny
         const fightButton = document.createElement("button")
         fightButton.id = "fightButton"
         fightButton.className = "dialog";
         fightButton.textContent = "Fight";
         gameObject.appendChild(fightButton);
-        const arrow = document.querySelector("#arrow");
-        arrow.style.display = "none"; // hide the arrow 
 
+        // hide the arrow, so player has to fight
+        const arrow = document.querySelector("#arrow");
+        arrow.style.display = "none";
+
+        // fight scene
         fightButton.addEventListener("click", function (evt) {
             launch_cardgame("granny");
             arrow.style.display = "block"; // show arrow again after fight
@@ -163,6 +168,7 @@ function addElementAction(gameObject, element) {
 
 function ukko_dialog (evt) {
 
+    // create dialog with ukko
     const dialog_box = document.createElement("div");
     dialog_box.id = "dialog-box"
     const dialog1 = document.createElement("button");
@@ -180,29 +186,33 @@ function ukko_dialog (evt) {
             answer1.className = "answer";
             answer1.textContent = "I drop my box with blueberries into the lake and my boot got stuck in the mud!";
             main.appendChild(answer1);
+
             if (has_boot) { // if player picked boot from previos level
                 dialog1.textContent = "Give the boot back";
             } else {
                 dialog1.remove(); // no futher dialog without boot
             }
+
         } else if (dialog1.textContent == "Give the boot back") {
             const answer1 = document.querySelector(".answer");
             const ukko_image = document.querySelector("#ukko img");
             ukko_image.src = "/static/image/levels/level4/ukko2.png";
             answer1.textContent = "Thanks";
             document.querySelector("#inventory-boot").remove(); // remove the boot from inventory
-            has_boot = false;
+            has_boot = false; // remove boot from memory
             dialog1.remove();
             }
     })
 
-    dialog2.addEventListener("click", function (evt){ // fight
+    dialog2.addEventListener("click", function (evt){ // fight event
         launch_cardgame("ukko");
-        answer1.remove(); // remove all the dialog opetions and answer after fight
+         // remove all the dialog options and answers after the fight
+        answer1.remove();
         dialog1.remove();
     })
 }
 
+// function for checking berry amount. Returns the basket artwork based on that amount.
 function check_basket_status () {
 
     console.log("basket amount:", basket_amount);
@@ -219,9 +229,10 @@ function check_basket_status () {
     }
 }
 
+// adds berries to the basket, shwows message about it to player and updates the basket art
 function add_to_the_basket (amount) {
 
-    // creates info about getting berries
+    // create message about getting berries
     const textbox = document.createElement("div");
     textbox.id = "berries-textbox"
     const text = document.createElement("p");
@@ -232,20 +243,23 @@ function add_to_the_basket (amount) {
         berry_message_container.removeChild(textbox);   
     }, 2000);
 
+    // add berries
     basket_amount += amount;
 
-    // updates the basket art
+    // update the basket art
     const berry_basket = document.querySelector("#berry-basket img");
-        berry_basket.src = check_basket_status();
+    berry_basket.src = check_basket_status();
 };
 
+// removes berries from the basket, shows message about it to player and updates the basket art
 function remove_from_the_basket (amount) { 
+
+    // remove berries and create message about it
     const textbox = document.createElement("div");
     textbox.id = "berries-textbox"
     const text = document.createElement("p");
 
-    const berry_basket = document.querySelector("#berry-basket img");
-        if (basket_amount - amount < 0) {
+        if (basket_amount - amount < 0) { // player can't have negative berries
             basket_amount = 0;
             text.innerText = `You have now 0 berries`
         } else {
@@ -258,14 +272,18 @@ function remove_from_the_basket (amount) {
     setTimeout(() => {  
         berry_message_container.removeChild(textbox);   
     }, 2000);
+
+    // update basket art
+    const berry_basket = document.querySelector("#berry-basket img");
     berry_basket.src = check_basket_status();
 }
 
+// this should be used for switching from the levels to the cardgame
 function launch_cardgame(enemy) {
     main.style.display = "none"; // hides the level
     berry_message_container.style.display = "none"; // hides the berry messages
     cardgame.style.display = "flex"; // shows the cardgame
-    startCardGame(enemy);  
+    startCardGame(enemy);  // card-game-script.js
 }
  // this should be used for returning from cardgame to the levels
 function cardgame_finished(berrie_amount) {
@@ -282,6 +300,7 @@ function cardgame_finished(berrie_amount) {
     }
 }
 
+// last arrow uses this to finish the game and jumping to the endscreen through backend
 async function finish_the_game() {
     const response = await fetch("/api/score", {
         method: "POST",

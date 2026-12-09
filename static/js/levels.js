@@ -64,16 +64,16 @@ const levels = {
             {
                 id: "river-bush1",
                 className: "bushes",
-                image: "/static/image/levels/common/bush1.png", // default image
-                emptyImage: "/static/image/levels/common/bush1_empty.png", // image after click
+                image: "/static/image/levels/common/bush1.png",
+                emptyImage: "/static/image/levels/common/bush1_empty.png",
                 alt: "bush",    
                 action: "joki"
                 },
             {
                 id: "river-bush2",
                 className: "bushes",
-                image: "/static/image/levels/common/bush2.png", // default image
-                emptyImage: "/static/image/levels/common/bush2_empty.png", // image after click
+                image: "/static/image/levels/common/bush2.png",
+                emptyImage: "/static/image/levels/common/bush2_empty.png",
                 alt: "bush",    
                 action: "joki"
                 },
@@ -111,8 +111,8 @@ const levels = {
             {
                 id: "normal-bush4",
                 className: "bushes",
-                image: "/static/image/levels/common/bush1.png", // default image
-                emptyImage: "/static/image/levels/common/bush1_empty.png", // image after click
+                image: "/static/image/levels/common/bush1.png", 
+                emptyImage: "/static/image/levels/common/bush1_empty.png", 
                 alt: "bush",    
                 action: "empty"
             },
