@@ -16,7 +16,7 @@ main, #cardgame_container {
     display: flex;
     width: 1000px;
     height: 650px;
-    border: 2px solid red; /* Colors just for the clearer view, can be removed later*/
+    border: 2px solid red;
     background-color: antiquewhite;
     overflow: hidden;
 }

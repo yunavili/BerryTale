@@ -5,3 +5,5 @@ _pycache__/
 testing/
 .DS_Store
 data/
+.githooks/
+ideas.txt

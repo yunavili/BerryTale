@@ -86,7 +86,7 @@ def api_game_result():
     }
 
 @app.route('/api/score', methods=['POST'])
-def api_score():
+def api_score(): # save the player's score from levels and return redirect URL to the endscreen
     data = request.get_json(silent=True)
     if data is None:
         return{"message": "Invalid JSON"}, 400
